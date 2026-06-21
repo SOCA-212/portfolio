@@ -1,0 +1,1 @@
+{"Config": {"ConnMethod_Active": {"LAN": 0, "Serial": 1}, "ConnMethod_Config": {"LAN": {"IP": "192.168.0.39", "Port": "502", "Register": 0}, "Serial": {"Port": "/dev/ttyUSB0", "BaudRate": 19200, "StopBit": 1, "Parity": "N", "ByteSize": 8, "SlaveID": 1, "Register": 4, "Passive": 1}}, "PDF_File": {"Location": "/home/pi/Desktop/Tanaka/troubleshootManual_3.pdf"}}}

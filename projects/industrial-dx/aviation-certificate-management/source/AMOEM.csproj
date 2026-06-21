@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E4C3988C-A100-4A69-97AB-5B6E5BAAD6FB}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AMOEMSUN</RootNamespace>
+    <AssemblyName>AMOEM SUN</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <PublishUrl>C:\Users\ADMIN\sungroup.com.vn\SQD AMO - Documents\AMOEM\SUM AMOEM Publish\SUN AMOEM - 29 Apr 2026\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>https://amo.blob.core.windows.net/amoem/</InstallUrl>
+    <ProductName>AMOEM SUN</ProductName>
+    <PublisherName>Dungnd</PublisherName>
+    <MinimumRequiredVersion>21.03.17.7</MinimumRequiredVersion>
+    <WebPage>publish.htm</WebPage>
+    <OpenBrowserOnPublish>false</OpenBrowserOnPublish>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>29.04.26.%2a</ApplicationVersion>
+    <UseApplicationTrust>true</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>32C1DB0611611F6DDF4E3EDEC052B4966F62523B</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>AMOEM_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Bamboo-logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AdvancedDataGridView, Version=0.1.0.10, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ADGV.0.1.0.10\lib\net40\AdvancedDataGridView.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Word.15.0.4797.1003\lib\net20\Microsoft.Office.Interop.Word.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Spire.License, Version=1.3.8.40, Culture=neutral, PublicKeyToken=b1144360237c8b3f, processorArchitecture=MSIL">
+      <HintPath>..\packages\FreeSpire.XLS.10.10.0\lib\net40\Spire.License.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Pdf, Version=6.10.0.0, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <HintPath>..\packages\FreeSpire.XLS.10.10.0\lib\net40\Spire.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.XLS, Version=10.10.1.0, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <HintPath>..\packages\FreeSpire.XLS.10.10.0\lib\net40\Spire.XLS.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Compression.Base, Version=18.3451.0.50, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <HintPath>..\packages\Syncfusion.Compression.Base.18.3.0.50\lib\net451\Syncfusion.Compression.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Compression.Portable, Version=18.3451.0.48, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Syncfusion.Xamarin.Compression.18.3.0.48\lib\portable-win+net45+wp80+win81+wpa81\Syncfusion.Compression.Portable.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Licensing, Version=18.3451.0.50, Culture=neutral, PublicKeyToken=632609b4d040f6b4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Syncfusion.Licensing.18.3.0.50\lib\net451\Syncfusion.Licensing.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.XlsIO.Base, Version=18.3451.0.50, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <HintPath>..\packages\Syncfusion.XlsIO.WinForms.18.3.0.50\lib\net451\Syncfusion.XlsIO.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.0.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AllDataForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AllDataForm.Designer.cs">
+      <DependentUpon>AllDataForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ChangeManagementform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ChangeManagementform.Designer.cs">
+      <DependentUpon>ChangeManagementform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Concessionform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Concessionform.Designer.cs">
+      <DependentUpon>Concessionform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ConnectionString.cs" />
+    <Compile Include="EditAuthorizationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditAuthorizationForm.Designer.cs">
+      <DependentUpon>EditAuthorizationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditLicenceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditLicenceForm.Designer.cs">
+      <DependentUpon>EditLicenceForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditQualifiedJob.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditQualifiedJob.Designer.cs">
+      <DependentUpon>EditQualifiedJob.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditStaffForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditStaffForm.Designer.cs">
+      <DependentUpon>EditStaffForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditStampForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditStampForm.Designer.cs">
+      <DependentUpon>EditStampForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Contractor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Contractor.Designer.cs">
+      <DependentUpon>Contractor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CAR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CAR.Designer.cs">
+      <DependentUpon>CAR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EmploymentHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EmploymentHistory.Designer.cs">
+      <DependentUpon>EmploymentHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FullNameGlobal.cs" />
+    <Compile Include="HIRAform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HIRAform.Designer.cs">
+      <DependentUpon>HIRAform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="IR.Designer.cs">
+      <DependentUpon>IR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MORform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MORform.Designer.cs">
+      <DependentUpon>MORform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QNform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QNform.Designer.cs">
+      <DependentUpon>QNform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Training Request.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Training Request.Designer.cs">
+      <DependentUpon>Training Request.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TrainingListform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrainingListform.Designer.cs">
+      <DependentUpon>TrainingListform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="[Disable]HomeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="[Disable]HomeForm.Designer.cs">
+      <DependentUpon>[Disable]HomeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="NewHomeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewHomeForm.Designer.cs">
+      <DependentUpon>NewHomeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="[Disable]RecurrentTrainingRequiredForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="[Disable]RecurrentTrainingRequiredForm.Designer.cs">
+      <DependentUpon>[Disable]RecurrentTrainingRequiredForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReviewAuthForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReviewAuthForm.Designer.cs">
+      <DependentUpon>ReviewAuthForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReviewStaffTrainingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReviewStaffTrainingForm.Designer.cs">
+      <DependentUpon>ReviewStaffTrainingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RosterUpdateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RosterUpdateForm.Designer.cs">
+      <DependentUpon>RosterUpdateForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditTrainingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditTrainingForm.Designer.cs">
+      <DependentUpon>EditTrainingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ExpiryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ExpiryForm.Designer.cs">
+      <DependentUpon>ExpiryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditQualificationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditQualificationForm.Designer.cs">
+      <DependentUpon>EditQualificationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditCourseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditCourseForm.Designer.cs">
+      <DependentUpon>EditCourseForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LogInForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LogInForm.Designer.cs">
+      <DependentUpon>LogInForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StaffIDGlobal.cs" />
+    <Compile Include="StaffInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StaffInfoForm.Designer.cs">
+      <DependentUpon>StaffInfoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserName.cs" />
+    <EmbeddedResource Include="AllDataForm.resx">
+      <DependentUpon>AllDataForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChangeManagementform.resx">
+      <DependentUpon>ChangeManagementform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Concessionform.resx">
+      <DependentUpon>Concessionform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Contractor.resx">
+      <DependentUpon>Contractor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditAuthorizationForm.resx">
+      <DependentUpon>EditAuthorizationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditLicenceForm.resx">
+      <DependentUpon>EditLicenceForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditQualifiedJob.resx">
+      <DependentUpon>EditQualifiedJob.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditStaffForm.resx">
+      <DependentUpon>EditStaffForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditStampForm.resx">
+      <DependentUpon>EditStampForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CAR.resx">
+      <DependentUpon>CAR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EmploymentHistory.resx">
+      <DependentUpon>EmploymentHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HIRAform.resx">
+      <DependentUpon>HIRAform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="IR.resx">
+      <DependentUpon>IR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MORform.resx">
+      <DependentUpon>MORform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="QNform.resx">
+      <DependentUpon>QNform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Training Request.resx">
+      <DependentUpon>Training Request.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TrainingListform.resx">
+      <DependentUpon>TrainingListform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="[Disable]HomeForm.resx">
+      <DependentUpon>[Disable]HomeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NewHomeForm.resx">
+      <DependentUpon>NewHomeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="[Disable]RecurrentTrainingRequiredForm.resx">
+      <DependentUpon>[Disable]RecurrentTrainingRequiredForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReviewAuthForm.resx">
+      <DependentUpon>ReviewAuthForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReviewStaffTrainingForm.resx">
+      <DependentUpon>ReviewStaffTrainingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RosterUpdateForm.resx">
+      <DependentUpon>RosterUpdateForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditTrainingForm.resx">
+      <DependentUpon>EditTrainingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ExpiryForm.resx">
+      <DependentUpon>ExpiryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditQualificationForm.resx">
+      <DependentUpon>EditQualificationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditCourseForm.resx">
+      <DependentUpon>EditCourseForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogInForm.resx">
+      <DependentUpon>LogInForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="StaffInfoForm.resx">
+      <DependentUpon>StaffInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="AMOEM_TemporaryKey.pfx" />
+    <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Bamboo-logo.ico" />
+    <None Include="Resources\sun logo background-1.jpg" />
+    <None Include="Resources\sun logo background.jpg" />
+    <None Include="Resources\logo SUN-3.png" />
+    <None Include="Resources\logo SUN-2.png" />
+    <None Include="Resources\logo SUN-11.png" />
+    <None Include="Resources\logo SUN-1.png" />
+    <None Include="BambooAirWays.bmp" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

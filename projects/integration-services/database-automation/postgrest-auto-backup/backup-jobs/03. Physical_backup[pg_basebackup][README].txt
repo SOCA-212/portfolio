@@ -1,0 +1,51 @@
+Explanation:
+Set Environment Variables:
+
+PGUSER, PGHOST, BACKUPDIR, LOGFILE, PGBIN, and PGPASSFILE are set to configure the backup process.
+Change Directory:
+
+The script changes to the directory containing the PostgreSQL binaries using cd /d %PGBIN%.
+Clear Previous Log:
+
+Any existing log file content is cleared using echo. > %LOGFILE%.
+Create Temporary File for Output:
+
+A temporary file is defined to capture the output of the backup command using set TEMPFILE=%TEMP%\pg_basebackup_output.tmp.
+Create Backup Directory:
+
+The script checks if the backup directory exists and creates it if it doesn't using if not exist %BACKUPDIR% mkdir %BACKUPDIR%.
+Run Backup Command:
+
+pg_basebackup is executed with options for user, host, directory, verbosity, and progress. The output (stdout and stderr) is redirected to the temporary file using pg_basebackup -U %PGUSER% -h %PGHOST% -D %BACKUPDIR% -v -P > %TEMPFILE% 2>&1.
+Log and Display Output:
+
+The contents of the temporary file are appended to the log file and displayed on the console using type %TEMPFILE% >> %LOGFILE% and type %TEMPFILE%.
+Clean Up:
+
+The temporary file is deleted using del %TEMPFILE%.
+Check for Errors:
+
+The script checks the error level to determine if the backup was successful or failed and logs/displays an appropriate message.
+
+Explanation:
+Environment Variables:
+
+PGUSER: The PostgreSQL user to connect as.
+PGHOST: The host where the PostgreSQL server is running.
+BACKUPDIR: The directory where the base backup will be stored.
+LOGFILE: The file to log the backup process.
+PGBIN: The directory containing PostgreSQL binaries.
+PGPASSFILE: The file containing the password for the PostgreSQL user.
+Commands:
+
+pg_basebackup -U %PGUSER% -h %PGHOST% -D %BACKUPDIR% -v -P: This command creates the base backup, specifying:
+-U %PGUSER%: User to connect as.
+-h %PGHOST%: Host to connect to.
+-D %BACKUPDIR%: Directory to write the backup to.
+-v: Enables verbose mode.
+-P: Shows progress information.
+Logging:
+
+> %TEMPFILE% 2>&1: Redirects both stdout and stderr to a temporary file.
+type %TEMPFILE% >> %LOGFILE%: Appends the contents of the temporary file to the log file.
+type %TEMPFILE%: Displays the contents of the temporary file on the console.

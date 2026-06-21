@@ -1,0 +1,3 @@
+mosquitto_pub -h 172.16.16.135 -t 231204 -i 062 -q 2 -r -m "ioi" -u user01 -P P@ssword1
+
+mosquitto_sub -h 172.16.16.135 -t 231204 -c -i Pi_sub -q 2 -u user01 -P P@ssword1

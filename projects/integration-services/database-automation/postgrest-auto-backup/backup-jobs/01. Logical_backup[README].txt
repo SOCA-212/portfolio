@@ -1,0 +1,32 @@
+pg_dump -U [username] -F [format] -b -v -f [output_file] [database_name] > [output_log] 2>&1
+
+Explanation of the Parameters
+-U [username]: Specifies the PostgreSQL user. Replace [username] with your PostgreSQL username, e.g., postgres.
+-F [format]: Specifies the format of the output file. Common formats are:
+	c: Custom format (recommended for large databases).
+	t: Tar format.
+	p: Plain text format.
+-b: Includes large objects in the dump.
+-v: Enables verbose mode to provide detailed output during the backup process.
+-f [output_file]: Specifies the path and name of the output file. Replace [output_file] with the desired path and filename, e.g., C:\backups\database.backup.
+[database_name]: The name of the database you want to back up.
+> []: Redirects the standard output (stdout) to the specified log file.
+2>&1: Redirects the standard error (stderr) to the same file as the standard output, ensuring all messages are captured in the log file.
+
+eg: pg_dump -U postgres -F c -b -v -f "C:\path\to\backup\database.backup" your_database_name > "C:\backups\backup_log.txt" 2>&1
+
+############### Batch script ###############
+@echo off
+setlocal
+set PGPASSFILE=C:\Users\YourUsername\.pgpass
+set LOGFILE=C:\backups\backup_log.txt
+pg_dump -U postgres -F c -b -v -f "C:\backups\mydatabase.backup" mydatabase > "%LOGFILE%" 2>&1
+type "%LOGFILE%"
+############################################
+
+Explanation of the Script
+@echo off: Hides the command prompt commands from being displayed.
+setlocal: Ensures that environment changes in the script do not affect the parent shell.
+set LOGFILE=C:\backups\backup_log.txt: Sets the path for the log file.
+pg_dump -U postgres -F c -b -v -f "C:\backups\mydatabase.backup" mydatabase > "%LOGFILE%" 2>&1: Runs the pg_dump command and redirects both stdout and stderr to the log file.
+type "%LOGFILE%": Displays the contents of the log file in the console.

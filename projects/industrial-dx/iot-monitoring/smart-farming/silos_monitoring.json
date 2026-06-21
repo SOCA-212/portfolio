@@ -1,0 +1,2407 @@
+{
+  "title": "Silos monitoring",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "",
+    "widgets": {
+      "f931ab44-35dc-df6d-c4e5-5daf7b78c646": {
+        "type": "latest",
+        "sizeX": 7.5,
+        "sizeY": 6.5,
+        "config": {
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 86400000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 200
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "enableSearch": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "name",
+            "displayEntityName": false,
+            "displayEntityType": false,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "reserveSpaceForHiddenAction": "true",
+            "displayEntityLabel": false,
+            "useRowStyleFunction": false,
+            "entitiesTitle": "Silos"
+          },
+          "title": "Silos",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "34px"
+          },
+          "useDashboardTimewindow": false,
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "91dc9422-ec87-4a99-be03-1eee92b1d4f0",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "name",
+                  "type": "entityField",
+                  "label": "Name",
+                  "color": "#9c27b0",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": "",
+                    "useCellContentFunction": false,
+                    "cellContentFunction": "",
+                    "defaultColumnVisibility": "visible",
+                    "columnSelectionToDisplay": "enabled"
+                  },
+                  "_hash": 0.26006066953657436
+                },
+                {
+                  "name": "aeration",
+                  "type": "timeseries",
+                  "label": "Aeration",
+                  "color": "#2196f3",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": "",
+                    "useCellContentFunction": true,
+                    "defaultColumnVisibility": "visible",
+                    "columnSelectionToDisplay": "enabled",
+                    "cellContentFunction": "var aeration = value;\n\nvar color = aeration === 'true' ? '#186CEF' : '#1F8B4D';\n\nvar aerationSvg = '<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">' +\n                   '<circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"'+color+'\"/>' +\n                   '</svg>';\nvar encodedAerationSvg = encodeURIComponent(aerationSvg);\nvar aerationSvgUrl = 'data:image/svg+xml,' + encodedAerationSvg;\nvar aerationLabel = aeration === 'true' ? 'On' : 'Off';\n\nreturn '<span>'+\n           '<img style=\"vertical-align: middle;\" class=\"mat-icon\" src=\"'+ aerationSvgUrl +'\">' +\n           '<span style=\"vertical-align: middle; padding-left: 8px;\">'+ aerationLabel +'</span>' +\n       '</span>';\n"
+                  },
+                  "_hash": 0.8931945617284547,
+                  "units": null,
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "cropLevel",
+                  "type": "timeseries",
+                  "label": "Crop level, %",
+                  "color": "#4caf50",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": "",
+                    "useCellContentFunction": false,
+                    "cellContentFunction": "",
+                    "defaultColumnVisibility": "visible",
+                    "columnSelectionToDisplay": "enabled"
+                  },
+                  "_hash": 0.5024093892530015,
+                  "units": null,
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperature, °C",
+                  "color": "#607d8b",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": "",
+                    "useCellContentFunction": false,
+                    "cellContentFunction": "",
+                    "defaultColumnVisibility": "visible",
+                    "columnSelectionToDisplay": "enabled"
+                  },
+                  "_hash": 0.8245998789088063,
+                  "units": null,
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "moisture",
+                  "type": "timeseries",
+                  "label": "Moisture, %",
+                  "color": "#607d8b",
+                  "settings": {
+                    "columnWidth": "0px",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": "",
+                    "useCellContentFunction": false,
+                    "cellContentFunction": "",
+                    "defaultColumnVisibility": "visible",
+                    "columnSelectionToDisplay": "enabled"
+                  },
+                  "_hash": 0.300511951050471,
+                  "units": null,
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                }
+              ]
+            }
+          ],
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "actions": {
+            "rowClick": [
+              {
+                "name": "Open silo details",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "openDashboardState",
+                "targetDashboardStateId": "silo",
+                "setEntityId": true,
+                "stateEntityParamName": null,
+                "openRightLayout": false,
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "e2c3e168-19c1-78c5-2503-36ad30729352"
+              }
+            ]
+          },
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "f931ab44-35dc-df6d-c4e5-5daf7b78c646",
+        "typeFullFqn": "system.cards.entities_table"
+      },
+      "cab57d81-8170-87b5-d16f-08da296c43e8": {
+        "type": "alarm",
+        "sizeX": 10.5,
+        "sizeY": 6.5,
+        "config": {
+          "timewindow": {
+            "realtime": {
+              "interval": 1000,
+              "timewindowMs": 86400000
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 200
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "enableSelection": true,
+            "enableSearch": true,
+            "displayDetails": true,
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "-startTime",
+            "enableSelectColumnDisplay": true,
+            "enableStickyAction": false,
+            "enableFilter": true,
+            "enableStickyHeader": true,
+            "reserveSpaceForHiddenAction": "true",
+            "useRowStyleFunction": false,
+            "alarmsTitle": "Alarms"
+          },
+          "title": "New Alarms table",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showLegend": false,
+          "alarmSource": {
+            "type": "entity",
+            "name": null,
+            "entityAliasId": "91dc9422-ec87-4a99-be03-1eee92b1d4f0",
+            "filterId": null,
+            "dataKeys": [
+              {
+                "name": "startTime",
+                "type": "alarm",
+                "label": "Start time",
+                "color": "#2196f3",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": "",
+                  "columnWidth": "0px",
+                  "defaultColumnVisibility": "visible",
+                  "columnSelectionToDisplay": "enabled"
+                },
+                "_hash": 0.021092237451093787,
+                "units": null,
+                "decimals": null,
+                "funcBody": null,
+                "usePostProcessing": null,
+                "postFuncBody": null
+              },
+              {
+                "name": "originator",
+                "type": "alarm",
+                "label": "Originator",
+                "color": "#4caf50",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.2780007688856758
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Type",
+                "color": "#f44336",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": "",
+                  "columnWidth": "120px",
+                  "defaultColumnVisibility": "visible",
+                  "columnSelectionToDisplay": "enabled"
+                },
+                "_hash": 0.7323586880398418,
+                "units": null,
+                "decimals": null,
+                "funcBody": null,
+                "usePostProcessing": null,
+                "postFuncBody": null
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Severity",
+                "color": "#ffc107",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "useCellContentFunction": false
+                },
+                "_hash": 0.09927019860088193
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Status",
+                "color": "#607d8b",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.6588418951443418
+              }
+            ]
+          },
+          "alarmsPollingInterval": 5,
+          "showTitleIcon": false,
+          "titleIcon": "more_horiz",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "displayTimewindow": true,
+          "actions": {
+            "rowClick": [
+              {
+                "name": "Silo details",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "openDashboardState",
+                "targetDashboardStateId": "silo",
+                "setEntityId": true,
+                "stateEntityParamName": null,
+                "openRightLayout": false,
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "1ecd588f-b04f-9e61-69b5-32217acf4456"
+              }
+            ]
+          },
+          "datasources": [],
+          "widgetCss": ".tb-widget-container div.tb-widget .tb-widget-title {\n    max-height: 85px !important;\n}",
+          "noDataDisplayMessage": "",
+          "alarmFilterConfig": {
+            "statusList": [
+              "ACTIVE"
+            ],
+            "severityList": [],
+            "typeList": [],
+            "searchPropagatedAlarms": false
+          },
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "cab57d81-8170-87b5-d16f-08da296c43e8",
+        "typeFullFqn": "system.alarm_widgets.alarms_table"
+      },
+      "b25897b5-505f-1ff2-ffad-4950c2cdf052": {
+        "type": "latest",
+        "sizeX": 5,
+        "sizeY": 3.5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": []
+            }
+          ],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 2500
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "useMarkdownTextFunction": true,
+            "markdownTextFunction": "\nvar dashboardPage = $('.tb-dashboard-page')[0];\n\nvar darkMode = $(dashboardPage).hasClass('dark');\nvar darkModeExpression = darkMode ? '(darkMode !== false)' : 'darkMode';\n\nreturn '<div class=\"header\" fxLayout=\"row\" fxLayoutAlign=\"start stretch\" fxLayoutGap=\"8px\">' +\n        '<div fxLayout=\"column\" fxLayoutAlign=\"center\"><button id=\"go-back\" matTooltip=\"Go back\" type=\"button\" mat-icon-button><mat-icon>arrow_back</mat-icon></button></div>' +\n        '<div fxFlex fxLayout=\"column\" fxLayoutAlign=\"center\">' +\n           '<div class=\"title\">${entityLabel}</div>' +\n           '<div class=\"subtitle\">${entityName}</div>' +\n        '</div>' +\n        '<div fxLayout=\"column\" fxLayoutAlign=\"center\" style=\"padding-right: 24px;\">' +\n            '<button (click)=\"darkMode = '+darkModeExpression+' ? false : true\" id=\"dark-mode-switch\" mat-icon-button matTooltip=\"{{ '+ darkModeExpression +' ? &quot;Switch to light mode&quot; : &quot;Switch to dark mode&quot; }}\"><mat-icon>{{ '+ darkModeExpression +' ? &quot;light_mode&quot; : &quot;dark_mode&quot; }}</mat-icon></button>' +\n        '</div>' +\n'</div>';\n",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ".header {\n    height: 100%;\n    padding: 0 0 0 16px;\n} \n\n.header .mat-icon.title-icon {\n    width: 40px;\n    height: 40px;\n}\n\n.header .title {\n    font-size: 18px;\n    font-weight: 500;\n    color: #28232D;\n}\n\n.header .subtitle {\n    font-size: 13px;\n    font-weight: normal;\n    color: #757575;\n}\n"
+          },
+          "title": "New Markdown/HTML Card",
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "actions": {
+            "elementClick": [
+              {
+                "name": "go-back",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "custom",
+                "customFunction": "widgetContext.stateController.navigatePrevState(0);",
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "fd666ec9-cd5a-af01-47e1-b7e53911f87a"
+              },
+              {
+                "name": "dark-mode-switch",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "custom",
+                "customFunction": "var dashboardPage = $('.tb-dashboard-page')[0];\n$(dashboardPage).toggleClass('dark');",
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "4431866e-87da-0a87-0fe0-1bd7bd404081"
+              }
+            ]
+          }
+        },
+        "row": 0,
+        "col": 0,
+        "id": "b25897b5-505f-1ff2-ffad-4950c2cdf052",
+        "typeFullFqn": "system.cards.markdown_card"
+      },
+      "79dd0661-c0b5-35aa-f185-f82b336c0c5d": {
+        "type": "latest",
+        "sizeX": 5,
+        "sizeY": 3.5,
+        "config": {
+          "datasources": [],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 2500
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "useMarkdownTextFunction": true,
+            "markdownTextFunction": "\nvar dashboardPage = $('.tb-dashboard-page')[0];\n\nvar darkMode = $(dashboardPage).hasClass('dark');\nvar darkModeExpression = darkMode ? '(darkMode !== false)' : 'darkMode';\n\nreturn '<div class=\"header\" fxLayout=\"column\" fxLayoutAlign=\"space-around center\" fxLayout.gt-sm=\"row\" fxLayoutAlign.gt-sm=\"start stretch\" fxLayoutGap.gt-sm=\"24px\">' +\n        '<div fxLayout=\"column\" fxLayoutAlign=\"center\">' +\n           '<div class=\"title\">Silos monitoring</div>' +\n        '</div>' +\n        '<div fxFlex.gt-sm fxLayout=\"column\" fxLayoutAlign=\"space-around center\" fxLayoutGap=\"16px\" fxLayout.gt-sm=\"row\" fxLayoutGap.gt-sm=\"8px\" fxLayoutAlign.gt-sm=\"start center\">' +\n           '<div class=\"powered-by\">Powered by ThingsBoard opensource IoT platform.</div>' +\n           '<div fxLayout=\"row\" fxLayoutGap=\"8px\" fxLayoutAlign=\"start center\">' +\n              '<button id=\"try-it-now\" mat-raised-button color=\"primary\">Try it now</button><div class=\"powered-by\">OR</div><a mat-raised-button color=\"primary\" href=\"https://thingsboard.io/docs/user-guide/install/installation-options/\" target=\"_blank\">Install</a>' +\n           '</div>' +\n        '</div>' +\n        '<div fxLayout=\"column\" fxLayoutAlign=\"center\" style=\"padding-right: 24px;\">' +\n            '<button (click)=\"darkMode = '+darkModeExpression+' ? false : true\" id=\"dark-mode-switch\" mat-icon-button matTooltip=\"{{ '+ darkModeExpression +' ? &quot;Switch to light mode&quot; : &quot;Switch to dark mode&quot; }}\"><mat-icon>{{ '+ darkModeExpression +' ? &quot;light_mode&quot; : &quot;dark_mode&quot; }}</mat-icon></button>' +\n        '</div>' +\n    '</div>';\n    ",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ".header {\n    height: 100%;\n    padding: 0 0 0 24px;\n} \n\n.header .mat-icon.title-icon {\n    width: 40px;\n    height: 40px;\n}\n\n.header .title {\n    font-size: 24px;\n    font-weight: 500;\n    color: #28232D;\n}\n\n.header .subtitle {\n    font-size: 13px;\n    font-weight: normal;\n    color: #757575;\n}\n"
+          },
+          "title": "New Markdown/HTML Card",
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "widgetCss": ".tb-markdown-view a:hover {\n    text-decoration: none;\n}",
+          "noDataDisplayMessage": "",
+          "actions": {
+            "elementClick": [
+              {
+                "name": "dark-mode-switch",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "custom",
+                "customFunction": "var dashboardPage = $('.tb-dashboard-page')[0];\n$(dashboardPage).toggleClass('dark');",
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "fd666ec9-cd5a-af01-47e1-b7e53911f87a"
+              },
+              {
+                "name": "try-it-now",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "custom",
+                "customFunction": "localStorage.removeItem('jwt_token');\nlocalStorage.removeItem('jwt_token_expiration');\nlocalStorage.removeItem('refresh_token');\nlocalStorage.removeItem('refresh_token_expiration');\nwindow.open('https://demo.thingsboard.io/signup', '_blank');\n",
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "f6422a64-4cd4-506d-d03e-fafbf62db69b"
+              }
+            ]
+          }
+        },
+        "row": 0,
+        "col": 0,
+        "id": "79dd0661-c0b5-35aa-f185-f82b336c0c5d",
+        "typeFullFqn": "system.cards.markdown_card"
+      },
+      "90b94da0-78ab-9c55-a39c-ee8cfe59cacc": {
+        "type": "latest",
+        "sizeX": 8.5,
+        "sizeY": 6,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "91dc9422-ec87-4a99-be03-1eee92b1d4f0",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "aeration",
+                  "type": "timeseries",
+                  "label": "aeration",
+                  "color": "#f44336",
+                  "settings": {},
+                  "_hash": 0.005356213242063479
+                },
+                {
+                  "name": "cropLevel",
+                  "type": "timeseries",
+                  "label": "cropLevel",
+                  "color": "#ffc107",
+                  "settings": {},
+                  "_hash": 0.18044979900484526
+                },
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "temperature",
+                  "color": "#607d8b",
+                  "settings": {},
+                  "_hash": 0.5992828263051548
+                },
+                {
+                  "name": "moisture",
+                  "type": "timeseries",
+                  "label": "moisture",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.11415704078230915
+                },
+                {
+                  "name": "aeration",
+                  "type": "timeseries",
+                  "label": "aerationLabel",
+                  "color": "#8bc34a",
+                  "settings": {},
+                  "_hash": 0.623856053755329,
+                  "units": null,
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": true,
+                  "postFuncBody": "return value === 'true' ? 'On' : 'Off';"
+                },
+                {
+                  "name": "latitude",
+                  "type": "attribute",
+                  "label": "latitude",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.46308848056935603
+                },
+                {
+                  "name": "longitude",
+                  "type": "attribute",
+                  "label": "longitude",
+                  "color": "#8bc34a",
+                  "settings": {},
+                  "_hash": 0.7539111820864066
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 2500
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "fitMapBounds": true,
+            "latKeyName": "latitude",
+            "lngKeyName": "longitude",
+            "showLabel": true,
+            "label": "${entityName}",
+            "tooltipPattern": "<b>${entityName}</b><br/><br/><b>Aeration:</b> ${aerationLabel}<br/><b>Crop level:</b> ${cropLevel:1} %<br/><b>Temperature:</b> ${temperature:1} °C<br/><b>Moisture:</b> ${moisture:1} %<br/><br/><link-act name='silo-details'>Silo details</link-act>",
+            "markerImageSize": 34,
+            "useColorFunction": false,
+            "markerImages": [
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8wLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMA==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPC9zdmc+Cg==",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8xLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMQ==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8L3N2Zz4K",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8yLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMg==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMUY4QjREIi8+Cjwvc3ZnPgo=",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8zLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMw==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMUY4QjREIi8+CjxwYXRoIGQ9Ik0zMCAzMUgzOFYzM0gzMFYzMVoiIGZpbGw9IiMxRjhCNEQiLz4KPC9zdmc+Cg==",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV80LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNA==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMUY4QjREIi8+CjxwYXRoIGQ9Ik0zMCAzMUgzOFYzM0gzMFYzMVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDI4SDM4VjMwSDMwVjI4WiIgZmlsbD0iIzFGOEI0RCIvPgo8L3N2Zz4K",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV81LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNQ==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTU1IDQ0QzU1IDQ5LjUyMjggNTAuNTIyOCA1NCA0NSA1NEMzOS40NzcyIDU0IDM1IDQ5LjUyMjggMzUgNDRDMzUgMzguNDc3MiAzOS40NzcyIDM0IDQ1IDM0QzUwLjUyMjggMzQgNTUgMzguNDc3MiA1NSA0NFoiIGZpbGw9IndoaXRlIi8+CjxnPgo8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ1IDQ0IiB0bz0iMzYwIDQ1IDQ0IiBkdXI9IjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8cGF0aCBkPSJNNDcuOTk5IDQxLjQ5OTlDNDcuOTk5IDQyLjUzNzEgNDcuMjY1IDQzLjI1MTYgNDYuNDQ0MyA0My42NDMzQzQ2LjI3OTYgNDMuNzIxOSA0Ni4xMTc0IDQzLjc1MDYgNDUuOTY0NiA0My43Mzg3QzQ1Ljk4NyA0My44MjIgNDUuOTk5IDQzLjkwOTYgNDUuOTk5IDQzLjk5OTlDNDUuOTk5IDQ0LjAzMDQgNDUuOTk3NyA0NC4wNjA1IDQ1Ljk5NSA0NC4wOTAyQzQ2LjE1IDQ0LjAzMjIgNDYuMzIwOCA0My45OTk5IDQ2LjQ5OSA0My45OTk5SDQ4LjQ5ODlDNDkuMzI3NCA0My45OTk5IDQ5Ljk5OTIgNDQuNjk3NSA0OS42NDIzIDQ1LjQ0NTFDNDkuMjUwNiA0Ni4yNjU4IDQ4LjUzNjEgNDYuOTk5OSA0Ny40OTg5IDQ2Ljk5OTlDNDYuNDYxOCA0Ni45OTk5IDQ1Ljc0NzMgNDYuMjY1OCA0NS4zNTU2IDQ1LjQ0NTFDNDUuMjc3IDQ1LjI4MDUgNDUuMjQ4MyA0NS4xMTgzIDQ1LjI2MDEgNDQuOTY1NUM0NS4xNzY5IDQ0Ljk4NzkgNDUuMDg5NCA0NC45OTk5IDQ0Ljk5OSA0NC45OTk5QzQ0Ljk2ODUgNDQuOTk5OSA0NC45Mzg0IDQ0Ljk5ODYgNDQuOTA4NiA0NC45OTU5QzQ0Ljk2NjcgNDUuMTUwOSA0NC45OTg5IDQ1LjMyMTggNDQuOTk4OSA0NS40OTk5VjQ3LjQ5OTlDNDQuOTk4OSA0OC4zMjgzIDQ0LjMwMTMgNDkuMDAwMiA0My41NTM3IDQ4LjY0MzNDNDIuNzMzIDQ4LjI1MTYgNDEuOTk4OSA0Ny41MzcxIDQxLjk5ODkgNDYuNDk5OUM0MS45OTg5IDQ1LjQ2MjcgNDIuNzMzIDQ0Ljc0ODMgNDMuNTUzNyA0NC4zNTY1QzQzLjcxODQgNDQuMjc3OSA0My44ODA2IDQ0LjI0OTIgNDQuMDMzNSA0NC4yNjExQzQ0LjAxMSA0NC4xNzc5IDQzLjk5OSA0NC4wOTAzIDQzLjk5OSA0My45OTk5QzQzLjk5OSA0My45Njk1IDQ0LjAwMDQgNDMuOTM5NCA0NC4wMDMgNDMuOTA5NkM0My44NDgxIDQzLjk2NzYgNDMuNjc3MyA0My45OTk5IDQzLjQ5OTIgNDMuOTk5OUw0MS40OTkyIDQzLjk5OTlDNDAuNjcwOCA0My45OTk5IDM5Ljk5ODkgNDMuMzAyMyA0MC4zNTU4IDQyLjU1NDdDNDAuNzQ3NSA0MS43MzQgNDEuNDYyIDQwLjk5OTkgNDIuNDk5MiA0MC45OTk5QzQzLjUzNjQgNDAuOTk5OSA0NC4yNTA5IDQxLjczNCA0NC42NDI2IDQyLjU1NDdDNDQuNzIxMiA0Mi43MTkzIDQ0Ljc0OTkgNDIuODgxNSA0NC43MzggNDMuMDM0M0M0NC44MjEyIDQzLjAxMTkgNDQuOTA4NyA0Mi45OTk5IDQ0Ljk5OSA0Mi45OTk5QzQ1LjAyOTUgNDIuOTk5OSA0NS4wNTk2IDQzLjAwMTMgNDUuMDg5NCA0My4wMDRDNDUuMDMxMyA0Mi44NDkgNDQuOTk5IDQyLjY3ODEgNDQuOTk5IDQyLjQ5OTlWNDAuNDk5OUM0NC45OTkgMzkuNjcxNSA0NS42OTY2IDM4Ljk5OTcgNDYuNDQ0MyAzOS4zNTY1QzQ3LjI2NSAzOS43NDgzIDQ3Ljk5OSA0MC40NjI3IDQ3Ljk5OSA0MS40OTk5WiIgZmlsbD0iIzE4NkNFRiIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ0IiByPSI4IiBzdHJva2U9IiMxODZDRUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo=",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV82LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNg==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNNTUgNDRDNTUgNDkuNTIyOCA1MC41MjI4IDU0IDQ1IDU0QzM5LjQ3NzIgNTQgMzUgNDkuNTIyOCAzNSA0NEMzNSAzOC40NzcyIDM5LjQ3NzIgMzQgNDUgMzRDNTAuNTIyOCAzNCA1NSAzOC40NzcyIDU1IDQ0WiIgZmlsbD0id2hpdGUiLz4KPGc+CjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgYXR0cmlidXRlVHlwZT0iWE1MIiB0eXBlPSJyb3RhdGUiIGZyb209IjAgNDUgNDQiIHRvPSIzNjAgNDUgNDQiIGR1cj0iMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CjxwYXRoIGQ9Ik00Ny45OTkgNDEuNDk5OUM0Ny45OTkgNDIuNTM3MSA0Ny4yNjUgNDMuMjUxNiA0Ni40NDQzIDQzLjY0MzNDNDYuMjc5NiA0My43MjE5IDQ2LjExNzQgNDMuNzUwNiA0NS45NjQ2IDQzLjczODdDNDUuOTg3IDQzLjgyMiA0NS45OTkgNDMuOTA5NiA0NS45OTkgNDMuOTk5OUM0NS45OTkgNDQuMDMwNCA0NS45OTc3IDQ0LjA2MDUgNDUuOTk1IDQ0LjA5MDJDNDYuMTUgNDQuMDMyMiA0Ni4zMjA4IDQzLjk5OTkgNDYuNDk5IDQzLjk5OTlINDguNDk4OUM0OS4zMjc0IDQzLjk5OTkgNDkuOTk5MiA0NC42OTc1IDQ5LjY0MjMgNDUuNDQ1MUM0OS4yNTA2IDQ2LjI2NTggNDguNTM2MSA0Ni45OTk5IDQ3LjQ5ODkgNDYuOTk5OUM0Ni40NjE4IDQ2Ljk5OTkgNDUuNzQ3MyA0Ni4yNjU4IDQ1LjM1NTYgNDUuNDQ1MUM0NS4yNzcgNDUuMjgwNSA0NS4yNDgzIDQ1LjExODMgNDUuMjYwMSA0NC45NjU1QzQ1LjE3NjkgNDQuOTg3OSA0NS4wODk0IDQ0Ljk5OTkgNDQuOTk5IDQ0Ljk5OTlDNDQuOTY4NSA0NC45OTk5IDQ0LjkzODQgNDQuOTk4NiA0NC45MDg2IDQ0Ljk5NTlDNDQuOTY2NyA0NS4xNTA5IDQ0Ljk5ODkgNDUuMzIxOCA0NC45OTg5IDQ1LjQ5OTlWNDcuNDk5OUM0NC45OTg5IDQ4LjMyODMgNDQuMzAxMyA0OS4wMDAyIDQzLjU1MzcgNDguNjQzM0M0Mi43MzMgNDguMjUxNiA0MS45OTg5IDQ3LjUzNzEgNDEuOTk4OSA0Ni40OTk5QzQxLjk5ODkgNDUuNDYyNyA0Mi43MzMgNDQuNzQ4MyA0My41NTM3IDQ0LjM1NjVDNDMuNzE4NCA0NC4yNzc5IDQzLjg4MDYgNDQuMjQ5MiA0NC4wMzM1IDQ0LjI2MTFDNDQuMDExIDQ0LjE3NzkgNDMuOTk5IDQ0LjA5MDMgNDMuOTk5IDQzLjk5OTlDNDMuOTk5IDQzLjk2OTUgNDQuMDAwNCA0My45Mzk0IDQ0LjAwMyA0My45MDk2QzQzLjg0ODEgNDMuOTY3NiA0My42NzczIDQzLjk5OTkgNDMuNDk5MiA0My45OTk5TDQxLjQ5OTIgNDMuOTk5OUM0MC42NzA4IDQzLjk5OTkgMzkuOTk4OSA0My4zMDIzIDQwLjM1NTggNDIuNTU0N0M0MC43NDc1IDQxLjczNCA0MS40NjIgNDAuOTk5OSA0Mi40OTkyIDQwLjk5OTlDNDMuNTM2NCA0MC45OTk5IDQ0LjI1MDkgNDEuNzM0IDQ0LjY0MjYgNDIuNTU0N0M0NC43MjEyIDQyLjcxOTMgNDQuNzQ5OSA0Mi44ODE1IDQ0LjczOCA0My4wMzQzQzQ0LjgyMTIgNDMuMDExOSA0NC45MDg3IDQyLjk5OTkgNDQuOTk5IDQyLjk5OTlDNDUuMDI5NSA0Mi45OTk5IDQ1LjA1OTYgNDMuMDAxMyA0NS4wODk0IDQzLjAwNEM0NS4wMzEzIDQyLjg0OSA0NC45OTkgNDIuNjc4MSA0NC45OTkgNDIuNDk5OVY0MC40OTk5QzQ0Ljk5OSAzOS42NzE1IDQ1LjY5NjYgMzguOTk5NyA0Ni40NDQzIDM5LjM1NjVDNDcuMjY1IDM5Ljc0ODMgNDcuOTk5IDQwLjQ2MjcgNDcuOTk5IDQxLjQ5OTlaIiBmaWxsPSIjMTg2Q0VGIi8+CjxjaXJjbGUgY3g9IjQ1IiBjeT0iNDQiIHI9IjgiIHN0cm9rZT0iIzE4NkNFRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZz4KPC9zdmc+Cg==",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV83LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNw==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik01NSA0NEM1NSA0OS41MjI4IDUwLjUyMjggNTQgNDUgNTRDMzkuNDc3MiA1NCAzNSA0OS41MjI4IDM1IDQ0QzM1IDM4LjQ3NzIgMzkuNDc3MiAzNCA0NSAzNEM1MC41MjI4IDM0IDU1IDM4LjQ3NzIgNTUgNDRaIiBmaWxsPSJ3aGl0ZSIvPgo8Zz4KPGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiBhdHRyaWJ1dGVUeXBlPSJYTUwiIHR5cGU9InJvdGF0ZSIgZnJvbT0iMCA0NSA0NCIgdG89IjM2MCA0NSA0NCIgZHVyPSIxcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KPHBhdGggZD0iTTQ3Ljk5OSA0MS40OTk5QzQ3Ljk5OSA0Mi41MzcxIDQ3LjI2NSA0My4yNTE2IDQ2LjQ0NDMgNDMuNjQzM0M0Ni4yNzk2IDQzLjcyMTkgNDYuMTE3NCA0My43NTA2IDQ1Ljk2NDYgNDMuNzM4N0M0NS45ODcgNDMuODIyIDQ1Ljk5OSA0My45MDk2IDQ1Ljk5OSA0My45OTk5QzQ1Ljk5OSA0NC4wMzA0IDQ1Ljk5NzcgNDQuMDYwNSA0NS45OTUgNDQuMDkwMkM0Ni4xNSA0NC4wMzIyIDQ2LjMyMDggNDMuOTk5OSA0Ni40OTkgNDMuOTk5OUg0OC40OTg5QzQ5LjMyNzQgNDMuOTk5OSA0OS45OTkyIDQ0LjY5NzUgNDkuNjQyMyA0NS40NDUxQzQ5LjI1MDYgNDYuMjY1OCA0OC41MzYxIDQ2Ljk5OTkgNDcuNDk4OSA0Ni45OTk5QzQ2LjQ2MTggNDYuOTk5OSA0NS43NDczIDQ2LjI2NTggNDUuMzU1NiA0NS40NDUxQzQ1LjI3NyA0NS4yODA1IDQ1LjI0ODMgNDUuMTE4MyA0NS4yNjAxIDQ0Ljk2NTVDNDUuMTc2OSA0NC45ODc5IDQ1LjA4OTQgNDQuOTk5OSA0NC45OTkgNDQuOTk5OUM0NC45Njg1IDQ0Ljk5OTkgNDQuOTM4NCA0NC45OTg2IDQ0LjkwODYgNDQuOTk1OUM0NC45NjY3IDQ1LjE1MDkgNDQuOTk4OSA0NS4zMjE4IDQ0Ljk5ODkgNDUuNDk5OVY0Ny40OTk5QzQ0Ljk5ODkgNDguMzI4MyA0NC4zMDEzIDQ5LjAwMDIgNDMuNTUzNyA0OC42NDMzQzQyLjczMyA0OC4yNTE2IDQxLjk5ODkgNDcuNTM3MSA0MS45OTg5IDQ2LjQ5OTlDNDEuOTk4OSA0NS40NjI3IDQyLjczMyA0NC43NDgzIDQzLjU1MzcgNDQuMzU2NUM0My43MTg0IDQ0LjI3NzkgNDMuODgwNiA0NC4yNDkyIDQ0LjAzMzUgNDQuMjYxMUM0NC4wMTEgNDQuMTc3OSA0My45OTkgNDQuMDkwMyA0My45OTkgNDMuOTk5OUM0My45OTkgNDMuOTY5NSA0NC4wMDA0IDQzLjkzOTQgNDQuMDAzIDQzLjkwOTZDNDMuODQ4MSA0My45Njc2IDQzLjY3NzMgNDMuOTk5OSA0My40OTkyIDQzLjk5OTlMNDEuNDk5MiA0My45OTk5QzQwLjY3MDggNDMuOTk5OSAzOS45OTg5IDQzLjMwMjMgNDAuMzU1OCA0Mi41NTQ3QzQwLjc0NzUgNDEuNzM0IDQxLjQ2MiA0MC45OTk5IDQyLjQ5OTIgNDAuOTk5OUM0My41MzY0IDQwLjk5OTkgNDQuMjUwOSA0MS43MzQgNDQuNjQyNiA0Mi41NTQ3QzQ0LjcyMTIgNDIuNzE5MyA0NC43NDk5IDQyLjg4MTUgNDQuNzM4IDQzLjAzNDNDNDQuODIxMiA0My4wMTE5IDQ0LjkwODcgNDIuOTk5OSA0NC45OTkgNDIuOTk5OUM0NS4wMjk1IDQyLjk5OTkgNDUuMDU5NiA0My4wMDEzIDQ1LjA4OTQgNDMuMDA0QzQ1LjAzMTMgNDIuODQ5IDQ0Ljk5OSA0Mi42NzgxIDQ0Ljk5OSA0Mi40OTk5VjQwLjQ5OTlDNDQuOTk5IDM5LjY3MTUgNDUuNjk2NiAzOC45OTk3IDQ2LjQ0NDMgMzkuMzU2NUM0Ny4yNjUgMzkuNzQ4MyA0Ny45OTkgNDAuNDYyNyA0Ny45OTkgNDEuNDk5OVoiIGZpbGw9IiMxODZDRUYiLz4KPGNpcmNsZSBjeD0iNDUiIGN5PSI0NCIgcj0iOCIgc3Ryb2tlPSIjMTg2Q0VGIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8L3N2Zz4K",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV84LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgOA==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik0zMCAzMUgzOFYzM0gzMFYzMVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTU1IDQ0QzU1IDQ5LjUyMjggNTAuNTIyOCA1NCA0NSA1NEMzOS40NzcyIDU0IDM1IDQ5LjUyMjggMzUgNDRDMzUgMzguNDc3MiAzOS40NzcyIDM0IDQ1IDM0QzUwLjUyMjggMzQgNTUgMzguNDc3MiA1NSA0NFoiIGZpbGw9IndoaXRlIi8+CjxnPgo8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ1IDQ0IiB0bz0iMzYwIDQ1IDQ0IiBkdXI9IjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8cGF0aCBkPSJNNDcuOTk5IDQxLjQ5OTlDNDcuOTk5IDQyLjUzNzEgNDcuMjY1IDQzLjI1MTYgNDYuNDQ0MyA0My42NDMzQzQ2LjI3OTYgNDMuNzIxOSA0Ni4xMTc0IDQzLjc1MDYgNDUuOTY0NiA0My43Mzg3QzQ1Ljk4NyA0My44MjIgNDUuOTk5IDQzLjkwOTYgNDUuOTk5IDQzLjk5OTlDNDUuOTk5IDQ0LjAzMDQgNDUuOTk3NyA0NC4wNjA1IDQ1Ljk5NSA0NC4wOTAyQzQ2LjE1IDQ0LjAzMjIgNDYuMzIwOCA0My45OTk5IDQ2LjQ5OSA0My45OTk5SDQ4LjQ5ODlDNDkuMzI3NCA0My45OTk5IDQ5Ljk5OTIgNDQuNjk3NSA0OS42NDIzIDQ1LjQ0NTFDNDkuMjUwNiA0Ni4yNjU4IDQ4LjUzNjEgNDYuOTk5OSA0Ny40OTg5IDQ2Ljk5OTlDNDYuNDYxOCA0Ni45OTk5IDQ1Ljc0NzMgNDYuMjY1OCA0NS4zNTU2IDQ1LjQ0NTFDNDUuMjc3IDQ1LjI4MDUgNDUuMjQ4MyA0NS4xMTgzIDQ1LjI2MDEgNDQuOTY1NUM0NS4xNzY5IDQ0Ljk4NzkgNDUuMDg5NCA0NC45OTk5IDQ0Ljk5OSA0NC45OTk5QzQ0Ljk2ODUgNDQuOTk5OSA0NC45Mzg0IDQ0Ljk5ODYgNDQuOTA4NiA0NC45OTU5QzQ0Ljk2NjcgNDUuMTUwOSA0NC45OTg5IDQ1LjMyMTggNDQuOTk4OSA0NS40OTk5VjQ3LjQ5OTlDNDQuOTk4OSA0OC4zMjgzIDQ0LjMwMTMgNDkuMDAwMiA0My41NTM3IDQ4LjY0MzNDNDIuNzMzIDQ4LjI1MTYgNDEuOTk4OSA0Ny41MzcxIDQxLjk5ODkgNDYuNDk5OUM0MS45OTg5IDQ1LjQ2MjcgNDIuNzMzIDQ0Ljc0ODMgNDMuNTUzNyA0NC4zNTY1QzQzLjcxODQgNDQuMjc3OSA0My44ODA2IDQ0LjI0OTIgNDQuMDMzNSA0NC4yNjExQzQ0LjAxMSA0NC4xNzc5IDQzLjk5OSA0NC4wOTAzIDQzLjk5OSA0My45OTk5QzQzLjk5OSA0My45Njk1IDQ0LjAwMDQgNDMuOTM5NCA0NC4wMDMgNDMuOTA5NkM0My44NDgxIDQzLjk2NzYgNDMuNjc3MyA0My45OTk5IDQzLjQ5OTIgNDMuOTk5OUw0MS40OTkyIDQzLjk5OTlDNDAuNjcwOCA0My45OTk5IDM5Ljk5ODkgNDMuMzAyMyA0MC4zNTU4IDQyLjU1NDdDNDAuNzQ3NSA0MS43MzQgNDEuNDYyIDQwLjk5OTkgNDIuNDk5MiA0MC45OTk5QzQzLjUzNjQgNDAuOTk5OSA0NC4yNTA5IDQxLjczNCA0NC42NDI2IDQyLjU1NDdDNDQuNzIxMiA0Mi43MTkzIDQ0Ljc0OTkgNDIuODgxNSA0NC43MzggNDMuMDM0M0M0NC44MjEyIDQzLjAxMTkgNDQuOTA4NyA0Mi45OTk5IDQ0Ljk5OSA0Mi45OTk5QzQ1LjAyOTUgNDIuOTk5OSA0NS4wNTk2IDQzLjAwMTMgNDUuMDg5NCA0My4wMDRDNDUuMDMxMyA0Mi44NDkgNDQuOTk5IDQyLjY3ODEgNDQuOTk5IDQyLjQ5OTlWNDAuNDk5OUM0NC45OTkgMzkuNjcxNSA0NS42OTY2IDM4Ljk5OTcgNDYuNDQ0MyAzOS4zNTY1QzQ3LjI2NSAzOS43NDgzIDQ3Ljk5OSA0MC40NjI3IDQ3Ljk5OSA0MS40OTk5WiIgZmlsbD0iIzE4NkNFRiIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ0IiByPSI4IiBzdHJva2U9IiMxODZDRUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo=",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV85LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgOQ==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNCAyMUMzMC41IDIxIDI4IDIyLjUgMjggMjRINDBDNDAgMjIuNSAzNy41IDIxIDM0IDIxWiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMzlWMjVINDBWMjdMNDYgMzAuNzIxN1YzMi43OTEzTDQ0IDMxLjU0OTVWMzlINDJWMzAuMzA3OEw0MCAyOS4wNjZWMzlIMzlWMjdIMjlWMzlIMjhaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik0zOCAzN1YzOUgzMFYzN0gzOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTM4IDM2VjM0SDMwVjM2SDM4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMzggMzFWMzNIMzBWMzFIMzhaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik0zOCAzMFYyOEgzMFYzMEgzOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTU1IDQ0QzU1IDQ5LjUyMjggNTAuNTIyOCA1NCA0NSA1NEMzOS40NzcyIDU0IDM1IDQ5LjUyMjggMzUgNDRDMzUgMzguNDc3MiAzOS40NzcyIDM0IDQ1IDM0QzUwLjUyMjggMzQgNTUgMzguNDc3MiA1NSA0NFoiIGZpbGw9IndoaXRlIi8+CjxnPgo8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ1IDQ0IiB0bz0iMzYwIDQ1IDQ0IiBkdXI9IjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8cGF0aCBkPSJNNDcuOTk5IDQxLjQ5OTlDNDcuOTk5IDQyLjUzNzEgNDcuMjY1IDQzLjI1MTYgNDYuNDQ0MyA0My42NDMzQzQ2LjI3OTYgNDMuNzIxOSA0Ni4xMTc0IDQzLjc1MDYgNDUuOTY0NiA0My43Mzg3QzQ1Ljk4NyA0My44MjIgNDUuOTk5IDQzLjkwOTYgNDUuOTk5IDQzLjk5OTlDNDUuOTk5IDQ0LjAzMDQgNDUuOTk3NyA0NC4wNjA1IDQ1Ljk5NSA0NC4wOTAyQzQ2LjE1IDQ0LjAzMjIgNDYuMzIwOCA0My45OTk5IDQ2LjQ5OSA0My45OTk5SDQ4LjQ5ODlDNDkuMzI3NCA0My45OTk5IDQ5Ljk5OTIgNDQuNjk3NSA0OS42NDIzIDQ1LjQ0NTFDNDkuMjUwNiA0Ni4yNjU4IDQ4LjUzNjEgNDYuOTk5OSA0Ny40OTg5IDQ2Ljk5OTlDNDYuNDYxOCA0Ni45OTk5IDQ1Ljc0NzMgNDYuMjY1OCA0NS4zNTU2IDQ1LjQ0NTFDNDUuMjc3IDQ1LjI4MDUgNDUuMjQ4MyA0NS4xMTgzIDQ1LjI2MDEgNDQuOTY1NUM0NS4xNzY5IDQ0Ljk4NzkgNDUuMDg5NCA0NC45OTk5IDQ0Ljk5OSA0NC45OTk5QzQ0Ljk2ODUgNDQuOTk5OSA0NC45Mzg0IDQ0Ljk5ODYgNDQuOTA4NiA0NC45OTU5QzQ0Ljk2NjcgNDUuMTUwOSA0NC45OTg5IDQ1LjMyMTggNDQuOTk4OSA0NS40OTk5VjQ3LjQ5OTlDNDQuOTk4OSA0OC4zMjgzIDQ0LjMwMTMgNDkuMDAwMiA0My41NTM3IDQ4LjY0MzNDNDIuNzMzIDQ4LjI1MTYgNDEuOTk4OSA0Ny41MzcxIDQxLjk5ODkgNDYuNDk5OUM0MS45OTg5IDQ1LjQ2MjcgNDIuNzMzIDQ0Ljc0ODMgNDMuNTUzNyA0NC4zNTY1QzQzLjcxODQgNDQuMjc3OSA0My44ODA2IDQ0LjI0OTIgNDQuMDMzNSA0NC4yNjExQzQ0LjAxMSA0NC4xNzc5IDQzLjk5OSA0NC4wOTAzIDQzLjk5OSA0My45OTk5QzQzLjk5OSA0My45Njk1IDQ0LjAwMDQgNDMuOTM5NCA0NC4wMDMgNDMuOTA5NkM0My44NDgxIDQzLjk2NzYgNDMuNjc3MyA0My45OTk5IDQzLjQ5OTIgNDMuOTk5OUw0MS40OTkyIDQzLjk5OTlDNDAuNjcwOCA0My45OTk5IDM5Ljk5ODkgNDMuMzAyMyA0MC4zNTU4IDQyLjU1NDdDNDAuNzQ3NSA0MS43MzQgNDEuNDYyIDQwLjk5OTkgNDIuNDk5MiA0MC45OTk5QzQzLjUzNjQgNDAuOTk5OSA0NC4yNTA5IDQxLjczNCA0NC42NDI2IDQyLjU1NDdDNDQuNzIxMiA0Mi43MTkzIDQ0Ljc0OTkgNDIuODgxNSA0NC43MzggNDMuMDM0M0M0NC44MjEyIDQzLjAxMTkgNDQuOTA4NyA0Mi45OTk5IDQ0Ljk5OSA0Mi45OTk5QzQ1LjAyOTUgNDIuOTk5OSA0NS4wNTk2IDQzLjAwMTMgNDUuMDg5NCA0My4wMDRDNDUuMDMxMyA0Mi44NDkgNDQuOTk5IDQyLjY3ODEgNDQuOTk5IDQyLjQ5OTlWNDAuNDk5OUM0NC45OTkgMzkuNjcxNSA0NS42OTY2IDM4Ljk5OTcgNDYuNDQ0MyAzOS4zNTY1QzQ3LjI2NSAzOS43NDgzIDQ3Ljk5OSA0MC40NjI3IDQ3Ljk5OSA0MS40OTk5WiIgZmlsbD0iIzE4NkNFRiIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ0IiByPSI4IiBzdHJva2U9IiMxODZDRUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo="
+            ],
+            "useMarkerImageFunction": true,
+            "colorFunction": "\n",
+            "markerImageFunction": "var aeration = data['aeration'];\nvar cropLevel = data['cropLevel'];\nvar index = Math.floor(cropLevel / 20);\nif (aeration === 'true') {\n    index += 5;\n}\nvar res = {\n    url: images[index],\n    size: 60  \n};\nreturn res;",
+            "color": "#fe7569",
+            "mapProvider": "CartoDB.Positron",
+            "showTooltip": true,
+            "autocloseTooltip": true,
+            "tooltipFunction": "var deviceType = dsData[dsIndex]['Type'];\r\nif (typeof deviceType !== undefined) {\r\n    if (deviceType == \"energy meter\") {\r\n        return '<b>${entityName}</b><br/><b>Energy:</b> ${energy:2} kWt<br/>';\r\n    } else if (deviceType == \"thermometer\") {\r\n        return '<b>${entityName}</b><br/><b>Temperature:</b> ${temperature:2} °C<br/>';\r\n    }\r\n}",
+            "labelFunction": "var aeration = data['aeration'];\r\nvar color = aeration === 'true' ? '#186CEF' : '#1F8B4D';\r\n\r\nreturn '<div style=\"border-radius: 15px; border: solid #ffffff 2px; background-color: #fff; padding: 3px 0px 3px 0px;\"><span style=\"border: solid ' + color + ' 2px; border-radius: 15px; color: ' + color + '; padding: 4px 12px 4px 12px; font-size: 14px; font-weight: 600;\">' + \r\n           '${entityName}' + \r\n        '</span></div>';     \r\n",
+            "provider": "openstreet-map",
+            "defaultCenterPosition": "0,0",
+            "showTooltipAction": "click",
+            "mapPageSize": 16384,
+            "useTooltipFunction": false,
+            "useCustomProvider": false,
+            "useDefaultCenterPosition": false,
+            "draggableMarker": false,
+            "disableScrollZooming": false,
+            "disableZoomControl": false,
+            "useLabelFunction": true,
+            "tooltipOffsetX": 0,
+            "tooltipOffsetY": -1,
+            "markerOffsetX": 0.5,
+            "markerOffsetY": 1,
+            "showPolygon": false,
+            "useClusterMarkers": false
+          },
+          "title": "Bus locations",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 10px",
+            "height": "60px"
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {
+            "tooltipAction": [
+              {
+                "name": "silo-details",
+                "icon": "more_horiz",
+                "useShowWidgetActionFunction": null,
+                "showWidgetActionFunction": "return true;",
+                "type": "openDashboardState",
+                "targetDashboardStateId": "silo",
+                "setEntityId": true,
+                "stateEntityParamName": null,
+                "openRightLayout": false,
+                "openInSeparateDialog": false,
+                "openInPopover": false,
+                "id": "a9cf5cb2-7617-84ba-cd4d-12beec381932"
+              }
+            ]
+          },
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetCss": "",
+          "noDataDisplayMessage": ""
+        },
+        "row": 0,
+        "col": 0,
+        "id": "90b94da0-78ab-9c55-a39c-ee8cfe59cacc",
+        "typeFullFqn": "system.maps_v2.openstreetmap"
+      },
+      "ee11025a-a21c-d9e8-485d-6c3fb87f140e": {
+        "type": "alarm",
+        "sizeX": 10.5,
+        "sizeY": 6.5,
+        "config": {
+          "timewindow": {
+            "realtime": {
+              "interval": 1000,
+              "timewindowMs": 86400000
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 200
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "enableSelection": true,
+            "enableSearch": true,
+            "displayDetails": true,
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "-startTime",
+            "enableSelectColumnDisplay": true,
+            "enableStickyAction": false,
+            "enableFilter": true,
+            "enableStickyHeader": true,
+            "reserveSpaceForHiddenAction": "true",
+            "useRowStyleFunction": false,
+            "alarmsTitle": "${entityName}: Alarms"
+          },
+          "title": "Alarms",
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 10px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showLegend": false,
+          "alarmSource": {
+            "type": "entity",
+            "name": null,
+            "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+            "filterId": null,
+            "dataKeys": [
+              {
+                "name": "startTime",
+                "type": "alarm",
+                "label": "Start time",
+                "color": "#2196f3",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": "",
+                  "columnWidth": "0px",
+                  "defaultColumnVisibility": "visible",
+                  "columnSelectionToDisplay": "enabled"
+                },
+                "_hash": 0.021092237451093787,
+                "units": null,
+                "decimals": null,
+                "funcBody": null,
+                "usePostProcessing": null,
+                "postFuncBody": null
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Type",
+                "color": "#f44336",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": "",
+                  "columnWidth": "120px",
+                  "defaultColumnVisibility": "visible",
+                  "columnSelectionToDisplay": "enabled"
+                },
+                "_hash": 0.7323586880398418,
+                "units": null,
+                "decimals": null,
+                "funcBody": null,
+                "usePostProcessing": null,
+                "postFuncBody": null
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Severity",
+                "color": "#ffc107",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "useCellContentFunction": false
+                },
+                "_hash": 0.09927019860088193
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Status",
+                "color": "#607d8b",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.6588418951443418
+              }
+            ]
+          },
+          "alarmsPollingInterval": 5,
+          "showTitleIcon": false,
+          "titleIcon": "more_horiz",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "displayTimewindow": true,
+          "actions": {},
+          "datasources": [],
+          "widgetCss": ".tb-widget-container div.tb-widget .tb-widget-title {\n    max-height: 100px !important;\n}",
+          "noDataDisplayMessage": "",
+          "alarmFilterConfig": {
+            "statusList": [
+              "ACTIVE"
+            ],
+            "severityList": [],
+            "typeList": [],
+            "searchPropagatedAlarms": false
+          },
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "ee11025a-a21c-d9e8-485d-6c3fb87f140e",
+        "typeFullFqn": "system.alarm_widgets.alarms_table"
+      },
+      "6657fa98-b8f5-4ab4-ea6b-ccc5d19cce0e": {
+        "type": "latest",
+        "sizeX": 5,
+        "sizeY": 3.5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "aeration",
+                  "type": "timeseries",
+                  "label": "aeration",
+                  "color": "#4caf50",
+                  "settings": {},
+                  "_hash": 0.9319366220155356,
+                  "units": null,
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "moisture",
+                  "type": "timeseries",
+                  "label": "moisture",
+                  "color": "#f44336",
+                  "settings": {},
+                  "_hash": 0.859409412699992,
+                  "units": null,
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "temperature",
+                  "color": "#ffc107",
+                  "settings": {},
+                  "_hash": 0.4700692048196138,
+                  "units": null,
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "outdoorTemperature",
+                  "type": "timeseries",
+                  "label": "outdoorTemperature",
+                  "color": "#ffc107",
+                  "settings": {},
+                  "_hash": 0.27171591487457936
+                },
+                {
+                  "name": "cropLevel",
+                  "type": "timeseries",
+                  "label": "cropLevel",
+                  "color": "#607d8b",
+                  "settings": {},
+                  "_hash": 0.7857759894279164
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 2500
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "useMarkdownTextFunction": true,
+            "markdownTextFunction": "var aeration, moisture, temperature, outdoorTemperature, cropLevel;\nif (data && data.length) {\n    aeration = data[0]['aeration'];\n    moisture = data[0]['moisture'];\n    temperature = data[0]['temperature'];\n    outdoorTemperature = data[0]['outdoorTemperature'];\n    cropLevel = data[0]['cropLevel'];\n} else {\n    aeration = 'N/A';\n    moisture = 'N/A';\n    temperature = 'N/A';\n    outdoorTemperature = 'N/A';\n    cropLevel = 'N/A';\n}\n\nreturn '<div class=\"main-layout\" style=\"width: 100%; height: 100%;\" fxLayout=\"column\">' +\n          '<div fxLayout=\"row\" class=\"params\">' +\n              '<div fxFlex class=\"param-cell\" fxLayout=\"column\" fxLayoutGap=\"8px\">' +\n                '<div class=\"param-title\">Aeration: </div>' +\n                '<div class=\"param\">'+ getAerationHtml(aeration) +'</div>' +\n              '</div>' +\n              '<div fxFlex class=\"param-cell\" fxLayout=\"column\" fxLayoutGap=\"8px\">' +\n                '<div class=\"param-title\">Moisture: </div>' +\n                '<div class=\"param\" fxLayout=\"row\" fxLayoutAlign=\"start center\"><mat-icon>water_drop</mat-icon><span style=\"padding-left: 8px; padding-right: 8px;\">' + Number(moisture).toFixed(1) + ' %</span></div>' +\n              '</div>' +\n              '<div fxFlex class=\"param-cell\" fxLayout=\"column\" fxLayoutGap=\"8px\">' +\n                '<div class=\"param-title\">Temperature: </div>' +\n                '<div class=\"param\" fxLayout=\"row\" fxLayoutAlign=\"start center\"><mat-icon>thermostat</mat-icon><span style=\"padding-left: 8px; padding-right: 8px;\">' + Number(temperature).toFixed(1) + ' °C</span></div>' +\n              '</div>' +\n              '<div fxFlex class=\"param-cell\" fxLayout=\"column\" fxLayoutGap=\"8px\">' +\n                '<div class=\"param-title\">Outdoor temp.: </div>' +\n                '<div class=\"param\" fxLayout=\"row\" fxLayoutAlign=\"start center\"><mat-icon>thermostat</mat-icon><span style=\"padding-left: 8px; padding-right: 8px;\">' + Number(outdoorTemperature).toFixed(1) + ' °C</span></div>' +\n              '</div>' +\n              '<div fxFlex class=\"param-cell\" fxLayout=\"column\" fxLayoutGap=\"8px\">' +\n                '<div class=\"param-title\">Crop level: </div>' +\n                '<div class=\"param\">'+ getCropLevelHtml(cropLevel) +'</div>' +\n              '</div>' +\n          '</div>' +\n       '<div>';\n\nfunction getAerationHtml(aeration) {\n    var color = aeration === 'true' ? '#186CEF' : '#1F8B4D';\n    var aerationSvg = '<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">' +\n                   '<circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"'+color+'\"/>' +\n                   '</svg>';\n    var encodedAerationSvg = encodeURIComponent(aerationSvg);\n    var aerationSvgUrl = 'data:image/svg+xml,' + encodedAerationSvg;\n    var aerationLabel = aeration === 'true' ? 'On' : 'Off';\n\n    return '<div fxLayout=\"row\" fxLayoutAlign=\"start center\">'+\n           '<img class=\"mat-icon\" src=\"'+ aerationSvgUrl +'\">' +\n           '<span style=\"padding-left: 8px;\">'+ aerationLabel +'</span>' +\n       '</div>';\n    \n}\n\nfunction getCropLevelHtml(cropLevel) {\n    var cropLevelNumber = Number(cropLevel);\n    var cropLevelSvg = getCropLevelSvg(cropLevelNumber);\n    var encodedCropLevelSvg = encodeURIComponent(cropLevelSvg);\n    var cropLevelSvgUrl = 'data:image/svg+xml,' + encodedCropLevelSvg;\n    return '<div fxLayout=\"row\" fxLayoutAlign=\"start center\">'+\n           '<img class=\"mat-icon\" src=\"'+ cropLevelSvgUrl +'\">' +\n           '<span style=\"padding-left: 8px;\">' + cropLevelNumber.toFixed(1) + '%</span>' +\n       '</div>';\n}\n\nfunction getCropLevelSvg(cropLevel) {\n    var cropLevelSvg;\n    if (cropLevel <= 5) {\n        cropLevelSvg = '<path d=\"M15 10.3078L14 9.5V7.43395L19 10.7217V12.7913L17 11.5495V19H15V10.3078Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M2 5C2 3.5 4.5 2 8 2C11.5 2 14 3.5 14 5H2Z\" fill=\"#1F8B4D\"/>' +\n                       '<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M14 5.5H2V19H3V7H13V19H14V5.5Z\" fill=\"#1F8B4D\"/>';\n    } else if (cropLevel <= 35) {\n        cropLevelSvg = '<path d=\"M15 10.3078L14 9.5V7.43395L19 10.7217V12.7913L17 11.5495V19H15V10.3078Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M2 5C2 3.5 4.5 2 8 2C11.5 2 14 3.5 14 5H2Z\" fill=\"#1F8B4D\"/>' +\n                       '<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M14 5.5H2V19H3V7H13V19H14V5.5Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 17H12V19H4V17Z\" fill=\"#1F8B4D\"/>';\n    } else if (cropLevel <= 65) {\n        cropLevelSvg = '<path d=\"M15 10.3078L14 9.5V7.43395L19 10.7217V12.7913L17 11.5495V19H15V10.3078Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M2 5C2 3.5 4.5 2 8 2C11.5 2 14 3.5 14 5H2Z\" fill=\"#1F8B4D\"/>' +\n                       '<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M14 5.5H2V19H3V7H13V19H14V5.5Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 17H12V19H4V17Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 14H12V16H4V14Z\" fill=\"#1F8B4D\"/>';\n    } else if (cropLevel <= 95) {\n        cropLevelSvg = '<path d=\"M15 10.3078L14 9.5V7.43395L19 10.7217V12.7913L17 11.5495V19H15V10.3078Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M2 5C2 3.5 4.5 2 8 2C11.5 2 14 3.5 14 5H2Z\" fill=\"#1F8B4D\"/>' +\n                       '<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M14 5.5H2V19H3V7H13V19H14V5.5Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 17H12V19H4V17Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 14H12V16H4V14Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 11H12V13H4V11Z\" fill=\"#1F8B4D\"/>';\n    } else {\n        cropLevelSvg = '<path d=\"M15 10.3078L14 9.5V7.43395L19 10.7217V12.7913L17 11.5495V19H15V10.3078Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M2 5C2 3.5 4.5 2 8 2C11.5 2 14 3.5 14 5H2Z\" fill=\"#1F8B4D\"/>' +\n                       '<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M14 5.5H2V19H3V7H13V19H14V5.5Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 17H12V19H4V17Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 14H12V16H4V14Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 11H12V13H4V11Z\" fill=\"#1F8B4D\"/>' +\n                       '<path d=\"M4 8H12V10H4V8Z\" fill=\"#1F8B4D\"/>';\n    }\n    return '<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">' +\n              cropLevelSvg +\n            '</svg>';\n}\n",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ".tb-markdown-view div, .tb-markdown-view p {\n    padding: 0;\n}\n\n.tb-markdown-view .params {\n    background-color: rgba(205, 205, 205, 0.15);\n    border-radius: 4px;\n    padding: 16px 0 16px 16px;\n    margin-bottom: 20px;\n}\n\n.tb-markdown-view .param-title {\n    font-size: 12px;\n    font-weight: normal;\n    color: #757575;\n    height: 14px;\n}\n\n.tb-markdown-view .param {\n    font-size: 12px;\n    font-weight: 500;\n    color: #212121;\n    line-height: 24px;\n    height: 24px;\n}\n"
+          },
+          "title": "New Markdown/HTML Card",
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "widgetCss": ".tb-widget-container > .tb-widget {\n    border: none !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n}",
+          "noDataDisplayMessage": "",
+          "actions": {
+            "elementClick": []
+          },
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "6657fa98-b8f5-4ab4-ea6b-ccc5d19cce0e",
+        "typeFullFqn": "system.cards.markdown_card"
+      },
+      "9a3908ff-b60f-6e91-219f-df8a85cdcf89": {
+        "type": "latest",
+        "sizeX": 5,
+        "sizeY": 3.5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": []
+            }
+          ],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 2500
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "useMarkdownTextFunction": false,
+            "markdownTextPattern": "<div class=\"main-layout\" style=\"width: 100%; height: 100%;\" fxLayout=\"column\">\n    <div class=\"title\">${entityName}: Info</div>\n    <div fxLayout=\"row\" style=\"height: 95px;\">\n        <tb-dashboard-state fxFlex [ctx]=\"ctx\" stateId=\"silo_card_header\"></tb-dashboard-state>\n    </div>\n    <div fxLayout=\"row\" style=\"height: 70px;\">\n        <div fxLayout=\"column\" style=\"padding: 0px 16px 16px 16px;\" fxLayoutAlign=\"center start\"> \n            <mat-icon>air</mat-icon>\n        </div>\n        <div fxFlex fxLayout=\"column\">\n            <div>Aeration</div>\n            <tb-dashboard-state fxFlex [ctx]=\"ctx\" stateId=\"aeration_control\"></tb-dashboard-state>\n        </div>\n    </div>\n    <mat-divider style=\"margin-top: 10px; margin-bottom: 10px;\"></mat-divider>\n    <tb-dashboard-state fxFlex [ctx]=\"ctx\" stateId=\"silo_alarms\"></tb-dashboard-state>\n</div>\n",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ".tb-markdown-view .title {\n    padding: 10px 10px 10px 16px;\n    font-weight: 700;\n    font-size: 24px;\n}\n\n.tb-markdown-view div, .tb-markdown-view p {\n    line-height: normal;\n}\n\n.tb-markdown-view > div {\n    padding: 0;\n}\n\n.tb-markdown-view table {\n    border: none;\n    border-radius: 0px;\n    overflow: auto;\n}\n\n.tb-markdown-view .tb-widget-container > .tb-widget {\n    border-radius: 0px;\n}\n"
+          },
+          "title": "New Markdown/HTML Card",
+          "showTitleIcon": false,
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "widgetCss": ".tb-widget-title {\n    align-items: stretch !important;\n    flex: 1;\n}\n\n.tb-widget-actions {\n    position: absolute;\n    top: 0;\n    right: 0;\n}\n\n.tb-widget-title tb-timewindow .tb-timewindow.no-padding {\n    border: 1px solid rgba(117, 117, 117, 0.4);\n    border-radius: 4px;\n    padding: 8px 8px;\n    position: relative;\n}\n\n.tb-widget-title tb-timewindow .tb-timewindow span {\n    flex: 1;\n    line-height: 32px;\n}\n\n.tb-widget-title tb-timewindow .tb-timewindow::after {\n    font-family: \"Material Icons\";\n    content: 'expand_more';\n    position: absolute;\n    font-size: 24px;\n    top: 8px;\n    right: 12px;\n    z-index: -1;\n}\n",
+          "noDataDisplayMessage": "",
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "9a3908ff-b60f-6e91-219f-df8a85cdcf89",
+        "typeFullFqn": "system.cards.markdown_card"
+      },
+      "e6ffcf52-913e-c12f-5ad2-ce154646a00d": {
+        "type": "timeseries",
+        "sizeX": 8,
+        "sizeY": 5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "91dc9422-ec87-4a99-be03-1eee92b1d4f0",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": false,
+                    "axisPosition": "left",
+                    "thresholds": [
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 35,
+                        "color": "#ff0000"
+                      },
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 30,
+                        "color": "#ffdb00"
+                      },
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 15,
+                        "color": "#ffdb00"
+                      },
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 10,
+                        "color": "#ff0000"
+                      }
+                    ],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    },
+                    "axisTitle": "Temperature, °C"
+                  },
+                  "_hash": 0.6486245689727674,
+                  "units": "°C",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "hideInterval": false,
+            "hideAggregation": false,
+            "hideAggInterval": false,
+            "hideTimezone": false,
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 3600000,
+              "quickInterval": "CURRENT_DAY",
+              "interval": 30000
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 5000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "shadowSize": 0,
+            "fontColor": "#545454",
+            "fontSize": 10,
+            "xaxis": {
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "showLabels": true,
+              "color": "#545454",
+              "tickDecimals": 0
+            },
+            "grid": {
+              "color": "rgba(117, 117, 117, 0.4)",
+              "tickColor": "rgba(117, 117, 117, 0.4)",
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1
+            },
+            "stack": false,
+            "tooltipIndividual": false,
+            "smoothLines": true,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "showTooltip": true,
+            "comparisonEnabled": false,
+            "timeForComparison": "previousInterval",
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "showLabels": true
+            },
+            "customLegendEnabled": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": true,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            }
+          },
+          "title": "Silos temperature",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "displayTimewindow": true,
+          "pageSize": 1024,
+          "configMode": "basic",
+          "actions": {},
+          "titleFont": null,
+          "titleColor": null,
+          "titleIcon": null,
+          "iconColor": null
+        },
+        "row": 0,
+        "col": 0,
+        "id": "e6ffcf52-913e-c12f-5ad2-ce154646a00d",
+        "typeFullFqn": "system.charts.basic_timeseries"
+      },
+      "c41f1f00-4ad9-7106-1417-07a4e08f772b": {
+        "type": "latest",
+        "sizeX": 8.5,
+        "sizeY": 6,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "aeration",
+                  "type": "timeseries",
+                  "label": "aeration",
+                  "color": "#f44336",
+                  "settings": {},
+                  "_hash": 0.005356213242063479
+                },
+                {
+                  "name": "cropLevel",
+                  "type": "timeseries",
+                  "label": "cropLevel",
+                  "color": "#ffc107",
+                  "settings": {},
+                  "_hash": 0.18044979900484526
+                },
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "temperature",
+                  "color": "#607d8b",
+                  "settings": {},
+                  "_hash": 0.5992828263051548
+                },
+                {
+                  "name": "moisture",
+                  "type": "timeseries",
+                  "label": "moisture",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.11415704078230915
+                },
+                {
+                  "name": "aeration",
+                  "type": "timeseries",
+                  "label": "aerationLabel",
+                  "color": "#8bc34a",
+                  "settings": {},
+                  "_hash": 0.623856053755329,
+                  "units": null,
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": true,
+                  "postFuncBody": "return value === 'true' ? 'On' : 'Off';"
+                },
+                {
+                  "name": "latitude",
+                  "type": "attribute",
+                  "label": "latitude",
+                  "color": "#9c27b0",
+                  "settings": {},
+                  "_hash": 0.46308848056935603
+                },
+                {
+                  "name": "longitude",
+                  "type": "attribute",
+                  "label": "longitude",
+                  "color": "#8bc34a",
+                  "settings": {},
+                  "_hash": 0.7539111820864066
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "displayValue": "",
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 1,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "quickInterval": "CURRENT_DAY"
+            },
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 60000,
+              "fixedTimewindow": {
+                "startTimeMs": 1682928306473,
+                "endTimeMs": 1683014706473
+              },
+              "quickInterval": "CURRENT_DAY"
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 2500
+            }
+          },
+          "showTitle": false,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "fitMapBounds": true,
+            "latKeyName": "latitude",
+            "lngKeyName": "longitude",
+            "showLabel": true,
+            "label": "${entityName}",
+            "tooltipPattern": "<b>${entityName}</b><br/><br/><b>Aeration:</b> ${aerationLabel}<br/><b>Crop level:</b> ${cropLevel:1} %<br/><b>Temperature:</b> ${temperature:1} °C<br/><b>Moisture:</b> ${moisture:1} %<br/>",
+            "markerImageSize": 34,
+            "useColorFunction": false,
+            "markerImages": [
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8wLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMA==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPC9zdmc+Cg==",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8xLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMQ==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8L3N2Zz4K",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8yLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMg==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMUY4QjREIi8+Cjwvc3ZnPgo=",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV8zLnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgMw==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMUY4QjREIi8+CjxwYXRoIGQ9Ik0zMCAzMUgzOFYzM0gzMFYzMVoiIGZpbGw9IiMxRjhCNEQiLz4KPC9zdmc+Cg==",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV80LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNA==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzFGOEI0RCIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMUY4QjREIi8+CjxwYXRoIGQ9Ik0zMCAzMUgzOFYzM0gzMFYzMVoiIGZpbGw9IiMxRjhCNEQiLz4KPHBhdGggZD0iTTMwIDI4SDM4VjMwSDMwVjI4WiIgZmlsbD0iIzFGOEI0RCIvPgo8L3N2Zz4K",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV81LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNQ==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTU1IDQ0QzU1IDQ5LjUyMjggNTAuNTIyOCA1NCA0NSA1NEMzOS40NzcyIDU0IDM1IDQ5LjUyMjggMzUgNDRDMzUgMzguNDc3MiAzOS40NzcyIDM0IDQ1IDM0QzUwLjUyMjggMzQgNTUgMzguNDc3MiA1NSA0NFoiIGZpbGw9IndoaXRlIi8+CjxnPgo8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ1IDQ0IiB0bz0iMzYwIDQ1IDQ0IiBkdXI9IjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8cGF0aCBkPSJNNDcuOTk5IDQxLjQ5OTlDNDcuOTk5IDQyLjUzNzEgNDcuMjY1IDQzLjI1MTYgNDYuNDQ0MyA0My42NDMzQzQ2LjI3OTYgNDMuNzIxOSA0Ni4xMTc0IDQzLjc1MDYgNDUuOTY0NiA0My43Mzg3QzQ1Ljk4NyA0My44MjIgNDUuOTk5IDQzLjkwOTYgNDUuOTk5IDQzLjk5OTlDNDUuOTk5IDQ0LjAzMDQgNDUuOTk3NyA0NC4wNjA1IDQ1Ljk5NSA0NC4wOTAyQzQ2LjE1IDQ0LjAzMjIgNDYuMzIwOCA0My45OTk5IDQ2LjQ5OSA0My45OTk5SDQ4LjQ5ODlDNDkuMzI3NCA0My45OTk5IDQ5Ljk5OTIgNDQuNjk3NSA0OS42NDIzIDQ1LjQ0NTFDNDkuMjUwNiA0Ni4yNjU4IDQ4LjUzNjEgNDYuOTk5OSA0Ny40OTg5IDQ2Ljk5OTlDNDYuNDYxOCA0Ni45OTk5IDQ1Ljc0NzMgNDYuMjY1OCA0NS4zNTU2IDQ1LjQ0NTFDNDUuMjc3IDQ1LjI4MDUgNDUuMjQ4MyA0NS4xMTgzIDQ1LjI2MDEgNDQuOTY1NUM0NS4xNzY5IDQ0Ljk4NzkgNDUuMDg5NCA0NC45OTk5IDQ0Ljk5OSA0NC45OTk5QzQ0Ljk2ODUgNDQuOTk5OSA0NC45Mzg0IDQ0Ljk5ODYgNDQuOTA4NiA0NC45OTU5QzQ0Ljk2NjcgNDUuMTUwOSA0NC45OTg5IDQ1LjMyMTggNDQuOTk4OSA0NS40OTk5VjQ3LjQ5OTlDNDQuOTk4OSA0OC4zMjgzIDQ0LjMwMTMgNDkuMDAwMiA0My41NTM3IDQ4LjY0MzNDNDIuNzMzIDQ4LjI1MTYgNDEuOTk4OSA0Ny41MzcxIDQxLjk5ODkgNDYuNDk5OUM0MS45OTg5IDQ1LjQ2MjcgNDIuNzMzIDQ0Ljc0ODMgNDMuNTUzNyA0NC4zNTY1QzQzLjcxODQgNDQuMjc3OSA0My44ODA2IDQ0LjI0OTIgNDQuMDMzNSA0NC4yNjExQzQ0LjAxMSA0NC4xNzc5IDQzLjk5OSA0NC4wOTAzIDQzLjk5OSA0My45OTk5QzQzLjk5OSA0My45Njk1IDQ0LjAwMDQgNDMuOTM5NCA0NC4wMDMgNDMuOTA5NkM0My44NDgxIDQzLjk2NzYgNDMuNjc3MyA0My45OTk5IDQzLjQ5OTIgNDMuOTk5OUw0MS40OTkyIDQzLjk5OTlDNDAuNjcwOCA0My45OTk5IDM5Ljk5ODkgNDMuMzAyMyA0MC4zNTU4IDQyLjU1NDdDNDAuNzQ3NSA0MS43MzQgNDEuNDYyIDQwLjk5OTkgNDIuNDk5MiA0MC45OTk5QzQzLjUzNjQgNDAuOTk5OSA0NC4yNTA5IDQxLjczNCA0NC42NDI2IDQyLjU1NDdDNDQuNzIxMiA0Mi43MTkzIDQ0Ljc0OTkgNDIuODgxNSA0NC43MzggNDMuMDM0M0M0NC44MjEyIDQzLjAxMTkgNDQuOTA4NyA0Mi45OTk5IDQ0Ljk5OSA0Mi45OTk5QzQ1LjAyOTUgNDIuOTk5OSA0NS4wNTk2IDQzLjAwMTMgNDUuMDg5NCA0My4wMDRDNDUuMDMxMyA0Mi44NDkgNDQuOTk5IDQyLjY3ODEgNDQuOTk5IDQyLjQ5OTlWNDAuNDk5OUM0NC45OTkgMzkuNjcxNSA0NS42OTY2IDM4Ljk5OTcgNDYuNDQ0MyAzOS4zNTY1QzQ3LjI2NSAzOS43NDgzIDQ3Ljk5OSA0MC40NjI3IDQ3Ljk5OSA0MS40OTk5WiIgZmlsbD0iIzE4NkNFRiIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ0IiByPSI4IiBzdHJva2U9IiMxODZDRUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo=",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV82LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNg==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNNTUgNDRDNTUgNDkuNTIyOCA1MC41MjI4IDU0IDQ1IDU0QzM5LjQ3NzIgNTQgMzUgNDkuNTIyOCAzNSA0NEMzNSAzOC40NzcyIDM5LjQ3NzIgMzQgNDUgMzRDNTAuNTIyOCAzNCA1NSAzOC40NzcyIDU1IDQ0WiIgZmlsbD0id2hpdGUiLz4KPGc+CjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgYXR0cmlidXRlVHlwZT0iWE1MIiB0eXBlPSJyb3RhdGUiIGZyb209IjAgNDUgNDQiIHRvPSIzNjAgNDUgNDQiIGR1cj0iMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+CjxwYXRoIGQ9Ik00Ny45OTkgNDEuNDk5OUM0Ny45OTkgNDIuNTM3MSA0Ny4yNjUgNDMuMjUxNiA0Ni40NDQzIDQzLjY0MzNDNDYuMjc5NiA0My43MjE5IDQ2LjExNzQgNDMuNzUwNiA0NS45NjQ2IDQzLjczODdDNDUuOTg3IDQzLjgyMiA0NS45OTkgNDMuOTA5NiA0NS45OTkgNDMuOTk5OUM0NS45OTkgNDQuMDMwNCA0NS45OTc3IDQ0LjA2MDUgNDUuOTk1IDQ0LjA5MDJDNDYuMTUgNDQuMDMyMiA0Ni4zMjA4IDQzLjk5OTkgNDYuNDk5IDQzLjk5OTlINDguNDk4OUM0OS4zMjc0IDQzLjk5OTkgNDkuOTk5MiA0NC42OTc1IDQ5LjY0MjMgNDUuNDQ1MUM0OS4yNTA2IDQ2LjI2NTggNDguNTM2MSA0Ni45OTk5IDQ3LjQ5ODkgNDYuOTk5OUM0Ni40NjE4IDQ2Ljk5OTkgNDUuNzQ3MyA0Ni4yNjU4IDQ1LjM1NTYgNDUuNDQ1MUM0NS4yNzcgNDUuMjgwNSA0NS4yNDgzIDQ1LjExODMgNDUuMjYwMSA0NC45NjU1QzQ1LjE3NjkgNDQuOTg3OSA0NS4wODk0IDQ0Ljk5OTkgNDQuOTk5IDQ0Ljk5OTlDNDQuOTY4NSA0NC45OTk5IDQ0LjkzODQgNDQuOTk4NiA0NC45MDg2IDQ0Ljk5NTlDNDQuOTY2NyA0NS4xNTA5IDQ0Ljk5ODkgNDUuMzIxOCA0NC45OTg5IDQ1LjQ5OTlWNDcuNDk5OUM0NC45OTg5IDQ4LjMyODMgNDQuMzAxMyA0OS4wMDAyIDQzLjU1MzcgNDguNjQzM0M0Mi43MzMgNDguMjUxNiA0MS45OTg5IDQ3LjUzNzEgNDEuOTk4OSA0Ni40OTk5QzQxLjk5ODkgNDUuNDYyNyA0Mi43MzMgNDQuNzQ4MyA0My41NTM3IDQ0LjM1NjVDNDMuNzE4NCA0NC4yNzc5IDQzLjg4MDYgNDQuMjQ5MiA0NC4wMzM1IDQ0LjI2MTFDNDQuMDExIDQ0LjE3NzkgNDMuOTk5IDQ0LjA5MDMgNDMuOTk5IDQzLjk5OTlDNDMuOTk5IDQzLjk2OTUgNDQuMDAwNCA0My45Mzk0IDQ0LjAwMyA0My45MDk2QzQzLjg0ODEgNDMuOTY3NiA0My42NzczIDQzLjk5OTkgNDMuNDk5MiA0My45OTk5TDQxLjQ5OTIgNDMuOTk5OUM0MC42NzA4IDQzLjk5OTkgMzkuOTk4OSA0My4zMDIzIDQwLjM1NTggNDIuNTU0N0M0MC43NDc1IDQxLjczNCA0MS40NjIgNDAuOTk5OSA0Mi40OTkyIDQwLjk5OTlDNDMuNTM2NCA0MC45OTk5IDQ0LjI1MDkgNDEuNzM0IDQ0LjY0MjYgNDIuNTU0N0M0NC43MjEyIDQyLjcxOTMgNDQuNzQ5OSA0Mi44ODE1IDQ0LjczOCA0My4wMzQzQzQ0LjgyMTIgNDMuMDExOSA0NC45MDg3IDQyLjk5OTkgNDQuOTk5IDQyLjk5OTlDNDUuMDI5NSA0Mi45OTk5IDQ1LjA1OTYgNDMuMDAxMyA0NS4wODk0IDQzLjAwNEM0NS4wMzEzIDQyLjg0OSA0NC45OTkgNDIuNjc4MSA0NC45OTkgNDIuNDk5OVY0MC40OTk5QzQ0Ljk5OSAzOS42NzE1IDQ1LjY5NjYgMzguOTk5NyA0Ni40NDQzIDM5LjM1NjVDNDcuMjY1IDM5Ljc0ODMgNDcuOTk5IDQwLjQ2MjcgNDcuOTk5IDQxLjQ5OTlaIiBmaWxsPSIjMTg2Q0VGIi8+CjxjaXJjbGUgY3g9IjQ1IiBjeT0iNDQiIHI9IjgiIHN0cm9rZT0iIzE4NkNFRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZz4KPC9zdmc+Cg==",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV83LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgNw==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik01NSA0NEM1NSA0OS41MjI4IDUwLjUyMjggNTQgNDUgNTRDMzkuNDc3MiA1NCAzNSA0OS41MjI4IDM1IDQ0QzM1IDM4LjQ3NzIgMzkuNDc3MiAzNCA0NSAzNEM1MC41MjI4IDM0IDU1IDM4LjQ3NzIgNTUgNDRaIiBmaWxsPSJ3aGl0ZSIvPgo8Zz4KPGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiBhdHRyaWJ1dGVUeXBlPSJYTUwiIHR5cGU9InJvdGF0ZSIgZnJvbT0iMCA0NSA0NCIgdG89IjM2MCA0NSA0NCIgZHVyPSIxcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz4KPHBhdGggZD0iTTQ3Ljk5OSA0MS40OTk5QzQ3Ljk5OSA0Mi41MzcxIDQ3LjI2NSA0My4yNTE2IDQ2LjQ0NDMgNDMuNjQzM0M0Ni4yNzk2IDQzLjcyMTkgNDYuMTE3NCA0My43NTA2IDQ1Ljk2NDYgNDMuNzM4N0M0NS45ODcgNDMuODIyIDQ1Ljk5OSA0My45MDk2IDQ1Ljk5OSA0My45OTk5QzQ1Ljk5OSA0NC4wMzA0IDQ1Ljk5NzcgNDQuMDYwNSA0NS45OTUgNDQuMDkwMkM0Ni4xNSA0NC4wMzIyIDQ2LjMyMDggNDMuOTk5OSA0Ni40OTkgNDMuOTk5OUg0OC40OTg5QzQ5LjMyNzQgNDMuOTk5OSA0OS45OTkyIDQ0LjY5NzUgNDkuNjQyMyA0NS40NDUxQzQ5LjI1MDYgNDYuMjY1OCA0OC41MzYxIDQ2Ljk5OTkgNDcuNDk4OSA0Ni45OTk5QzQ2LjQ2MTggNDYuOTk5OSA0NS43NDczIDQ2LjI2NTggNDUuMzU1NiA0NS40NDUxQzQ1LjI3NyA0NS4yODA1IDQ1LjI0ODMgNDUuMTE4MyA0NS4yNjAxIDQ0Ljk2NTVDNDUuMTc2OSA0NC45ODc5IDQ1LjA4OTQgNDQuOTk5OSA0NC45OTkgNDQuOTk5OUM0NC45Njg1IDQ0Ljk5OTkgNDQuOTM4NCA0NC45OTg2IDQ0LjkwODYgNDQuOTk1OUM0NC45NjY3IDQ1LjE1MDkgNDQuOTk4OSA0NS4zMjE4IDQ0Ljk5ODkgNDUuNDk5OVY0Ny40OTk5QzQ0Ljk5ODkgNDguMzI4MyA0NC4zMDEzIDQ5LjAwMDIgNDMuNTUzNyA0OC42NDMzQzQyLjczMyA0OC4yNTE2IDQxLjk5ODkgNDcuNTM3MSA0MS45OTg5IDQ2LjQ5OTlDNDEuOTk4OSA0NS40NjI3IDQyLjczMyA0NC43NDgzIDQzLjU1MzcgNDQuMzU2NUM0My43MTg0IDQ0LjI3NzkgNDMuODgwNiA0NC4yNDkyIDQ0LjAzMzUgNDQuMjYxMUM0NC4wMTEgNDQuMTc3OSA0My45OTkgNDQuMDkwMyA0My45OTkgNDMuOTk5OUM0My45OTkgNDMuOTY5NSA0NC4wMDA0IDQzLjkzOTQgNDQuMDAzIDQzLjkwOTZDNDMuODQ4MSA0My45Njc2IDQzLjY3NzMgNDMuOTk5OSA0My40OTkyIDQzLjk5OTlMNDEuNDk5MiA0My45OTk5QzQwLjY3MDggNDMuOTk5OSAzOS45OTg5IDQzLjMwMjMgNDAuMzU1OCA0Mi41NTQ3QzQwLjc0NzUgNDEuNzM0IDQxLjQ2MiA0MC45OTk5IDQyLjQ5OTIgNDAuOTk5OUM0My41MzY0IDQwLjk5OTkgNDQuMjUwOSA0MS43MzQgNDQuNjQyNiA0Mi41NTQ3QzQ0LjcyMTIgNDIuNzE5MyA0NC43NDk5IDQyLjg4MTUgNDQuNzM4IDQzLjAzNDNDNDQuODIxMiA0My4wMTE5IDQ0LjkwODcgNDIuOTk5OSA0NC45OTkgNDIuOTk5OUM0NS4wMjk1IDQyLjk5OTkgNDUuMDU5NiA0My4wMDEzIDQ1LjA4OTQgNDMuMDA0QzQ1LjAzMTMgNDIuODQ5IDQ0Ljk5OSA0Mi42NzgxIDQ0Ljk5OSA0Mi40OTk5VjQwLjQ5OTlDNDQuOTk5IDM5LjY3MTUgNDUuNjk2NiAzOC45OTk3IDQ2LjQ0NDMgMzkuMzU2NUM0Ny4yNjUgMzkuNzQ4MyA0Ny45OTkgNDAuNDYyNyA0Ny45OTkgNDEuNDk5OVoiIGZpbGw9IiMxODZDRUYiLz4KPGNpcmNsZSBjeD0iNDUiIGN5PSI0NCIgcj0iOCIgc3Ryb2tlPSIjMTg2Q0VGIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9nPgo8L3N2Zz4K",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV84LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgOA==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MiAzMC4zMDc4TDQwIDI5LjA2NlYyN0w0NiAzMC43MjE3VjMyLjc5MTNMNDQgMzEuNTQ5NVYzOUg0MlYzMC4zMDc4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMjRDMjggMjIuNSAzMC41IDIxIDM0IDIxQzM3LjUgMjEgNDAgMjIuNSA0MCAyNEgyOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MCAyNUgyOFYzOUgyOVYyN0gzOVYzOUg0MFYyNVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTMwIDM3SDM4VjM5SDMwVjM3WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMzAgMzRIMzhWMzZIMzBWMzRaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik0zMCAzMUgzOFYzM0gzMFYzMVoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTU1IDQ0QzU1IDQ5LjUyMjggNTAuNTIyOCA1NCA0NSA1NEMzOS40NzcyIDU0IDM1IDQ5LjUyMjggMzUgNDRDMzUgMzguNDc3MiAzOS40NzcyIDM0IDQ1IDM0QzUwLjUyMjggMzQgNTUgMzguNDc3MiA1NSA0NFoiIGZpbGw9IndoaXRlIi8+CjxnPgo8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ1IDQ0IiB0bz0iMzYwIDQ1IDQ0IiBkdXI9IjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8cGF0aCBkPSJNNDcuOTk5IDQxLjQ5OTlDNDcuOTk5IDQyLjUzNzEgNDcuMjY1IDQzLjI1MTYgNDYuNDQ0MyA0My42NDMzQzQ2LjI3OTYgNDMuNzIxOSA0Ni4xMTc0IDQzLjc1MDYgNDUuOTY0NiA0My43Mzg3QzQ1Ljk4NyA0My44MjIgNDUuOTk5IDQzLjkwOTYgNDUuOTk5IDQzLjk5OTlDNDUuOTk5IDQ0LjAzMDQgNDUuOTk3NyA0NC4wNjA1IDQ1Ljk5NSA0NC4wOTAyQzQ2LjE1IDQ0LjAzMjIgNDYuMzIwOCA0My45OTk5IDQ2LjQ5OSA0My45OTk5SDQ4LjQ5ODlDNDkuMzI3NCA0My45OTk5IDQ5Ljk5OTIgNDQuNjk3NSA0OS42NDIzIDQ1LjQ0NTFDNDkuMjUwNiA0Ni4yNjU4IDQ4LjUzNjEgNDYuOTk5OSA0Ny40OTg5IDQ2Ljk5OTlDNDYuNDYxOCA0Ni45OTk5IDQ1Ljc0NzMgNDYuMjY1OCA0NS4zNTU2IDQ1LjQ0NTFDNDUuMjc3IDQ1LjI4MDUgNDUuMjQ4MyA0NS4xMTgzIDQ1LjI2MDEgNDQuOTY1NUM0NS4xNzY5IDQ0Ljk4NzkgNDUuMDg5NCA0NC45OTk5IDQ0Ljk5OSA0NC45OTk5QzQ0Ljk2ODUgNDQuOTk5OSA0NC45Mzg0IDQ0Ljk5ODYgNDQuOTA4NiA0NC45OTU5QzQ0Ljk2NjcgNDUuMTUwOSA0NC45OTg5IDQ1LjMyMTggNDQuOTk4OSA0NS40OTk5VjQ3LjQ5OTlDNDQuOTk4OSA0OC4zMjgzIDQ0LjMwMTMgNDkuMDAwMiA0My41NTM3IDQ4LjY0MzNDNDIuNzMzIDQ4LjI1MTYgNDEuOTk4OSA0Ny41MzcxIDQxLjk5ODkgNDYuNDk5OUM0MS45OTg5IDQ1LjQ2MjcgNDIuNzMzIDQ0Ljc0ODMgNDMuNTUzNyA0NC4zNTY1QzQzLjcxODQgNDQuMjc3OSA0My44ODA2IDQ0LjI0OTIgNDQuMDMzNSA0NC4yNjExQzQ0LjAxMSA0NC4xNzc5IDQzLjk5OSA0NC4wOTAzIDQzLjk5OSA0My45OTk5QzQzLjk5OSA0My45Njk1IDQ0LjAwMDQgNDMuOTM5NCA0NC4wMDMgNDMuOTA5NkM0My44NDgxIDQzLjk2NzYgNDMuNjc3MyA0My45OTk5IDQzLjQ5OTIgNDMuOTk5OUw0MS40OTkyIDQzLjk5OTlDNDAuNjcwOCA0My45OTk5IDM5Ljk5ODkgNDMuMzAyMyA0MC4zNTU4IDQyLjU1NDdDNDAuNzQ3NSA0MS43MzQgNDEuNDYyIDQwLjk5OTkgNDIuNDk5MiA0MC45OTk5QzQzLjUzNjQgNDAuOTk5OSA0NC4yNTA5IDQxLjczNCA0NC42NDI2IDQyLjU1NDdDNDQuNzIxMiA0Mi43MTkzIDQ0Ljc0OTkgNDIuODgxNSA0NC43MzggNDMuMDM0M0M0NC44MjEyIDQzLjAxMTkgNDQuOTA4NyA0Mi45OTk5IDQ0Ljk5OSA0Mi45OTk5QzQ1LjAyOTUgNDIuOTk5OSA0NS4wNTk2IDQzLjAwMTMgNDUuMDg5NCA0My4wMDRDNDUuMDMxMyA0Mi44NDkgNDQuOTk5IDQyLjY3ODEgNDQuOTk5IDQyLjQ5OTlWNDAuNDk5OUM0NC45OTkgMzkuNjcxNSA0NS42OTY2IDM4Ljk5OTcgNDYuNDQ0MyAzOS4zNTY1QzQ3LjI2NSAzOS43NDgzIDQ3Ljk5OSA0MC40NjI3IDQ3Ljk5OSA0MS40OTk5WiIgZmlsbD0iIzE4NkNFRiIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ0IiByPSI4IiBzdHJva2U9IiMxODZDRUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo=",
+              "tb-image:c2lsb3NfbW9uaXRvcmluZ19ub19iYW5uZXJfZGFzaGJvYXJkX3dpZGdldF9idXNfbG9jYXRpb25zX21hcmtlcl9pbWFnZV85LnN2Zw==:IlNpbG9zIG1vbml0b3Jpbmcgbm8gYmFubmVyIiBkYXNoYm9hcmQgd2lkZ2V0ICJCdXMgbG9jYXRpb25zIiBtYXJrZXIgaW1hZ2UgOQ==;data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4zIiBkPSJNNDguOTU5MSA2Ni45NTk5QzQ4Ljk1OTEgNjkuNzQzNCA0My4xNTY3IDcxLjk5OTkgMzUuOTk5MSA3MS45OTk5QzI4Ljg0MTUgNzEuOTk5OSAyMy4wMzkxIDY5Ljc0MzQgMjMuMDM5MSA2Ni45NTk5QzIzLjAzOTEgNjQuMTc2NCAyOC44NDE1IDYxLjkxOTkgMzUuOTk5MSA2MS45MTk5QzQzLjE1NjcgNjEuOTE5OSA0OC45NTkxIDY0LjE3NjQgNDguOTU5MSA2Ni45NTk5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2LjAwMDkgNjQuODAwNUM0NS41MDcxIDUxLjUyODMgNTkuMDQwOSA0Ni40MDc0IDU5LjA0MDkgMzAuNjY3QzU5LjA0MDkgMTcuNzYwNCA0OS4yMDM0IDcuMjAwNDQgMzYuMDAwOSA3LjIwMDQ0QzIyLjgwMjcgNy4yMDA0NCAxMi45NjA5IDE3Ljc2MDQgMTIuOTYwOSAzMC42NjcyQzEyLjk2MDkgNDYuNDA1NCAyNi40OTkyIDUxLjUzMjYgMzYuMDAwOSA2NC44MDA1WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM1Ljk5OSA2Ni43MjA1QzM1LjM3OTggNjYuNzIwNSAzNC43OTg2IDY2LjQyMTkgMzQuNDM4MSA2NS45MTg0QzMyLjE1MjcgNjIuNzI3MyAyOS42MTA0IDYwLjAwNTMgMjcuMDM2MyA1Ny40NDQxQzI2LjE3MjQgNTYuNTg0NSAyNS4yOTAzIDU1LjcyOTUgMjQuNDExIDU0Ljg3NzJDMjIuNzE3NSA1My4yMzU2IDIxLjAzNDMgNTEuNjA0IDE5LjUxMTEgNDkuOTY5MUMxNC43NzE3IDQ0Ljg4MjIgMTEuMDM5MSAzOS4yMTg2IDExLjAzOTEgMzAuNjY3M0MxMS4wMzkxIDE2Ljc2MjYgMjEuNjc5IDUuMjgwNTIgMzUuOTk5MSA1LjI4MDUyQzUwLjMyMzYgNS4yODA1MiA2MC45NTkgMTYuNzYyOCA2MC45NTkgMzAuNjY3MUM2MC45NTkgMzkuMjE5MyA1Ny4yMjc2IDQ0Ljg4MTkgNTIuNDg4NiA0OS45NjgzQzUwLjk2NTYgNTEuNjAyOSA0OS4yODI1IDUzLjIzNDMgNDcuNTg5MSA1NC44NzU3QzQ2LjcwOTcgNTUuNzI4IDQ1LjgyNzYgNTYuNTgzIDQ0Ljk2MzYgNTcuNDQyNkM0Mi4zODk0IDYwLjAwMzkgMzkuODQ2NCA2Mi43MjYzIDM3LjU2IDY1LjkxODVDMzcuMTk5NCA2Ni40MjIgMzYuNjE4MiA2Ni43MjA2IDM1Ljk5OSA2Ni43MjA1Wk0zNC43OTYxIDYzLjE4ODlDMzUuMjAzMiA2My43MTMgMzUuNjA0NiA2NC4yNDk4IDM1Ljk5OTEgNjQuODAwNUMzNi4zOTM2IDY0LjI0OTggMzYuNzk1IDYzLjcxMyAzNy4yMDIxIDYzLjE4OUM0MC4wOTkyIDU5LjQ1OTcgNDMuMjg0MSA1Ni4zNzM0IDQ2LjMwNDMgNTMuNDQ2NkM1My4wODY3IDQ2Ljg3NCA1OS4wMzkgNDEuMTA1OSA1OS4wMzkgMzAuNjY3MUM1OS4wMzkgMTcuNzYwNSA0OS4yMDE1IDcuMjAwNTIgMzUuOTk5MSA3LjIwMDUyQzIyLjgwMDggNy4yMDA1MiAxMi45NTkxIDE3Ljc2MDUgMTIuOTU5MSAzMC42NjczQzEyLjk1OTEgNDEuMTA0NiAxOC45MTM0IDQ2Ljg3NTEgMjUuNjk1OCA1My40NDgyQzI4LjcxNTkgNTYuMzc1IDMxLjkwMDIgNTkuNDYwOSAzNC43OTYxIDYzLjE4ODlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTIuMzE5NyAzMC4yNDA0QzUyLjMxOTcgMzkuMjUzNyA0NS4wMTMgNDYuNTYwNCAzNS45OTk3IDQ2LjU2MDRDMjYuOTg2NCA0Ni41NjA0IDE5LjY3OTcgMzkuMjUzNyAxOS42Nzk3IDMwLjI0MDRDMTkuNjc5NyAyMS4yMjcxIDI2Ljk4NjQgMTMuOTIwNCAzNS45OTk3IDEzLjkyMDRDNDUuMDEzIDEzLjkyMDQgNTIuMzE5NyAyMS4yMjcxIDUyLjMxOTcgMzAuMjQwNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNCAyMUMzMC41IDIxIDI4IDIyLjUgMjggMjRINDBDNDAgMjIuNSAzNy41IDIxIDM0IDIxWiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMjggMzlWMjVINDBWMjdMNDYgMzAuNzIxN1YzMi43OTEzTDQ0IDMxLjU0OTVWMzlINDJWMzAuMzA3OEw0MCAyOS4wNjZWMzlIMzlWMjdIMjlWMzlIMjhaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik0zOCAzN1YzOUgzMFYzN0gzOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTM4IDM2VjM0SDMwVjM2SDM4WiIgZmlsbD0iIzE4NkNFRiIvPgo8cGF0aCBkPSJNMzggMzFWMzNIMzBWMzFIMzhaIiBmaWxsPSIjMTg2Q0VGIi8+CjxwYXRoIGQ9Ik0zOCAzMFYyOEgzMFYzMEgzOFoiIGZpbGw9IiMxODZDRUYiLz4KPHBhdGggZD0iTTU1IDQ0QzU1IDQ5LjUyMjggNTAuNTIyOCA1NCA0NSA1NEMzOS40NzcyIDU0IDM1IDQ5LjUyMjggMzUgNDRDMzUgMzguNDc3MiAzOS40NzcyIDM0IDQ1IDM0QzUwLjUyMjggMzQgNTUgMzguNDc3MiA1NSA0NFoiIGZpbGw9IndoaXRlIi8+CjxnPgo8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIGF0dHJpYnV0ZVR5cGU9IlhNTCIgdHlwZT0icm90YXRlIiBmcm9tPSIwIDQ1IDQ0IiB0bz0iMzYwIDQ1IDQ0IiBkdXI9IjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgo8cGF0aCBkPSJNNDcuOTk5IDQxLjQ5OTlDNDcuOTk5IDQyLjUzNzEgNDcuMjY1IDQzLjI1MTYgNDYuNDQ0MyA0My42NDMzQzQ2LjI3OTYgNDMuNzIxOSA0Ni4xMTc0IDQzLjc1MDYgNDUuOTY0NiA0My43Mzg3QzQ1Ljk4NyA0My44MjIgNDUuOTk5IDQzLjkwOTYgNDUuOTk5IDQzLjk5OTlDNDUuOTk5IDQ0LjAzMDQgNDUuOTk3NyA0NC4wNjA1IDQ1Ljk5NSA0NC4wOTAyQzQ2LjE1IDQ0LjAzMjIgNDYuMzIwOCA0My45OTk5IDQ2LjQ5OSA0My45OTk5SDQ4LjQ5ODlDNDkuMzI3NCA0My45OTk5IDQ5Ljk5OTIgNDQuNjk3NSA0OS42NDIzIDQ1LjQ0NTFDNDkuMjUwNiA0Ni4yNjU4IDQ4LjUzNjEgNDYuOTk5OSA0Ny40OTg5IDQ2Ljk5OTlDNDYuNDYxOCA0Ni45OTk5IDQ1Ljc0NzMgNDYuMjY1OCA0NS4zNTU2IDQ1LjQ0NTFDNDUuMjc3IDQ1LjI4MDUgNDUuMjQ4MyA0NS4xMTgzIDQ1LjI2MDEgNDQuOTY1NUM0NS4xNzY5IDQ0Ljk4NzkgNDUuMDg5NCA0NC45OTk5IDQ0Ljk5OSA0NC45OTk5QzQ0Ljk2ODUgNDQuOTk5OSA0NC45Mzg0IDQ0Ljk5ODYgNDQuOTA4NiA0NC45OTU5QzQ0Ljk2NjcgNDUuMTUwOSA0NC45OTg5IDQ1LjMyMTggNDQuOTk4OSA0NS40OTk5VjQ3LjQ5OTlDNDQuOTk4OSA0OC4zMjgzIDQ0LjMwMTMgNDkuMDAwMiA0My41NTM3IDQ4LjY0MzNDNDIuNzMzIDQ4LjI1MTYgNDEuOTk4OSA0Ny41MzcxIDQxLjk5ODkgNDYuNDk5OUM0MS45OTg5IDQ1LjQ2MjcgNDIuNzMzIDQ0Ljc0ODMgNDMuNTUzNyA0NC4zNTY1QzQzLjcxODQgNDQuMjc3OSA0My44ODA2IDQ0LjI0OTIgNDQuMDMzNSA0NC4yNjExQzQ0LjAxMSA0NC4xNzc5IDQzLjk5OSA0NC4wOTAzIDQzLjk5OSA0My45OTk5QzQzLjk5OSA0My45Njk1IDQ0LjAwMDQgNDMuOTM5NCA0NC4wMDMgNDMuOTA5NkM0My44NDgxIDQzLjk2NzYgNDMuNjc3MyA0My45OTk5IDQzLjQ5OTIgNDMuOTk5OUw0MS40OTkyIDQzLjk5OTlDNDAuNjcwOCA0My45OTk5IDM5Ljk5ODkgNDMuMzAyMyA0MC4zNTU4IDQyLjU1NDdDNDAuNzQ3NSA0MS43MzQgNDEuNDYyIDQwLjk5OTkgNDIuNDk5MiA0MC45OTk5QzQzLjUzNjQgNDAuOTk5OSA0NC4yNTA5IDQxLjczNCA0NC42NDI2IDQyLjU1NDdDNDQuNzIxMiA0Mi43MTkzIDQ0Ljc0OTkgNDIuODgxNSA0NC43MzggNDMuMDM0M0M0NC44MjEyIDQzLjAxMTkgNDQuOTA4NyA0Mi45OTk5IDQ0Ljk5OSA0Mi45OTk5QzQ1LjAyOTUgNDIuOTk5OSA0NS4wNTk2IDQzLjAwMTMgNDUuMDg5NCA0My4wMDRDNDUuMDMxMyA0Mi44NDkgNDQuOTk5IDQyLjY3ODEgNDQuOTk5IDQyLjQ5OTlWNDAuNDk5OUM0NC45OTkgMzkuNjcxNSA0NS42OTY2IDM4Ljk5OTcgNDYuNDQ0MyAzOS4zNTY1QzQ3LjI2NSAzOS43NDgzIDQ3Ljk5OSA0MC40NjI3IDQ3Ljk5OSA0MS40OTk5WiIgZmlsbD0iIzE4NkNFRiIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ0IiByPSI4IiBzdHJva2U9IiMxODZDRUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo="
+            ],
+            "useMarkerImageFunction": true,
+            "colorFunction": "\n",
+            "markerImageFunction": "var aeration = data['aeration'];\nvar cropLevel = data['cropLevel'];\nvar index = Math.floor(cropLevel / 20);\nif (aeration === 'true') {\n    index += 5;\n}\nvar res = {\n    url: images[index],\n    size: 60  \n};\nreturn res;",
+            "color": "#fe7569",
+            "mapProvider": "CartoDB.Positron",
+            "showTooltip": true,
+            "autocloseTooltip": true,
+            "tooltipFunction": "var deviceType = dsData[dsIndex]['Type'];\r\nif (typeof deviceType !== undefined) {\r\n    if (deviceType == \"energy meter\") {\r\n        return '<b>${entityName}</b><br/><b>Energy:</b> ${energy:2} kWt<br/>';\r\n    } else if (deviceType == \"thermometer\") {\r\n        return '<b>${entityName}</b><br/><b>Temperature:</b> ${temperature:2} °C<br/>';\r\n    }\r\n}",
+            "labelFunction": "var aeration = data['aeration'];\r\nvar color = aeration === 'true' ? '#186CEF' : '#1F8B4D';\r\n\r\nreturn '<div style=\"border-radius: 15px; border: solid #ffffff 2px; background-color: #fff; padding: 3px 0px 3px 0px;\"><span style=\"border: solid ' + color + ' 2px; border-radius: 15px; color: ' + color + '; padding: 4px 12px 4px 12px; font-size: 14px; font-weight: 600;\">' + \r\n           '${entityName}' + \r\n        '</span></div>';     \r\n",
+            "provider": "openstreet-map",
+            "defaultCenterPosition": "0,0",
+            "showTooltipAction": "click",
+            "mapPageSize": 16384,
+            "useTooltipFunction": false,
+            "useCustomProvider": false,
+            "useDefaultCenterPosition": false,
+            "draggableMarker": false,
+            "disableScrollZooming": false,
+            "disableZoomControl": false,
+            "useLabelFunction": true,
+            "tooltipOffsetX": 0,
+            "tooltipOffsetY": -1,
+            "markerOffsetX": 0.5,
+            "markerOffsetY": 1,
+            "showPolygon": false,
+            "useClusterMarkers": false
+          },
+          "title": "Bus locations",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 10px",
+            "height": "60px"
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "widgetStyle": {},
+          "actions": {
+            "tooltipAction": []
+          },
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetCss": "",
+          "noDataDisplayMessage": ""
+        },
+        "row": 0,
+        "col": 0,
+        "id": "c41f1f00-4ad9-7106-1417-07a4e08f772b",
+        "typeFullFqn": "system.maps_v2.openstreetmap"
+      },
+      "22b0653e-aaad-88da-5172-70061890a64e": {
+        "type": "timeseries",
+        "sizeX": 8,
+        "sizeY": 5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperature",
+                  "color": "#2196f3",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": false,
+                    "axisPosition": "left",
+                    "thresholds": [
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 35,
+                        "color": "#ff0000"
+                      },
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 30,
+                        "color": "#ffdb00"
+                      },
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 15,
+                        "color": "#ffdb00"
+                      },
+                      {
+                        "thresholdValueSource": "predefinedValue",
+                        "thresholdValue": 10,
+                        "color": "#ff0000"
+                      }
+                    ],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    },
+                    "axisTitle": "Temperature, °C"
+                  },
+                  "_hash": 0.6486245689727674,
+                  "units": "°C",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "outdoorTemperature",
+                  "type": "timeseries",
+                  "label": "Outdoor temperature",
+                  "color": "#4caf50",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": false,
+                    "axisPosition": "left",
+                    "thresholds": [
+                      {
+                        "thresholdValueSource": "predefinedValue"
+                      }
+                    ],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    }
+                  },
+                  "_hash": 0.757999560134389,
+                  "units": "°C",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "indoorOutdoorDelta",
+                  "type": "timeseries",
+                  "label": "Indoor/Outdoor delta",
+                  "color": "#ffc107",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": true,
+                    "axisPosition": "right",
+                    "thresholds": [
+                      {
+                        "thresholdValueSource": "predefinedValue"
+                      }
+                    ],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    },
+                    "axisTitle": "Indoor/Outdoor delta, °C"
+                  },
+                  "_hash": 0.7398271249678596,
+                  "units": "°C",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "hideInterval": false,
+            "hideAggregation": false,
+            "hideAggInterval": false,
+            "hideTimezone": false,
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 600000,
+              "quickInterval": "CURRENT_DAY",
+              "interval": 5000
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 5000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "shadowSize": 0,
+            "fontColor": "#545454",
+            "fontSize": 10,
+            "xaxis": {
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "showLabels": true,
+              "color": "#545454",
+              "tickDecimals": 0
+            },
+            "grid": {
+              "color": "rgba(117, 117, 117, 0.4)",
+              "tickColor": "rgba(117, 117, 117, 0.4)",
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1
+            },
+            "stack": false,
+            "tooltipIndividual": false,
+            "smoothLines": true,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "showTooltip": true,
+            "comparisonEnabled": false,
+            "timeForComparison": "previousInterval",
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "showLabels": true
+            },
+            "customLegendEnabled": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false
+            }
+          },
+          "title": "Temperature",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "displayTimewindow": true,
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "22b0653e-aaad-88da-5172-70061890a64e",
+        "typeFullFqn": "system.charts.basic_timeseries"
+      },
+      "40738567-a11c-15de-ef80-64c6d88b4aa6": {
+        "type": "timeseries",
+        "sizeX": 8,
+        "sizeY": 5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "moisture",
+                  "type": "timeseries",
+                  "label": "Moisture",
+                  "color": "#2196f3",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": false,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": false,
+                    "axisPosition": "left",
+                    "thresholds": [],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    },
+                    "axisTitle": "Moisture, %",
+                    "axisMin": 0,
+                    "axisMax": 100,
+                    "axisTickDecimals": 0
+                  },
+                  "_hash": 0.6486245689727674,
+                  "units": "%",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "hideInterval": false,
+            "hideAggregation": false,
+            "hideAggInterval": false,
+            "hideTimezone": false,
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 600000,
+              "quickInterval": "CURRENT_DAY",
+              "interval": 5000
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 5000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "shadowSize": 0,
+            "fontColor": "#545454",
+            "fontSize": 10,
+            "xaxis": {
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "showLabels": true,
+              "color": "#545454",
+              "tickDecimals": 0
+            },
+            "grid": {
+              "color": "rgba(117, 117, 117, 0.4)",
+              "tickColor": "rgba(117, 117, 117, 0.4)",
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1
+            },
+            "stack": false,
+            "tooltipIndividual": false,
+            "smoothLines": true,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "showTooltip": true,
+            "comparisonEnabled": false,
+            "timeForComparison": "previousInterval",
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "showLabels": true
+            },
+            "customLegendEnabled": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false
+            }
+          },
+          "title": "Moisture",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "displayTimewindow": true,
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "40738567-a11c-15de-ef80-64c6d88b4aa6",
+        "typeFullFqn": "system.charts.basic_timeseries"
+      },
+      "74b3f714-985f-7e82-7678-08b5c9326db0": {
+        "type": "rpc",
+        "sizeX": 3,
+        "sizeY": 1,
+        "config": {
+          "targetDeviceAliases": [],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "requestTimeout": 500,
+            "initialValue": false,
+            "getValueMethod": "getValue",
+            "setValueMethod": "enableAeration",
+            "title": "Turn on/off aeration",
+            "retrieveValueMethod": "timeseries",
+            "valueKey": "aeration",
+            "parseValueFunction": "return data;",
+            "convertValueFunction": "return value;",
+            "requestPersistent": false,
+            "labelPosition": "before",
+            "sliderColor": "accent"
+          },
+          "title": "New Slide Toggle Control",
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "useDashboardTimewindow": true,
+          "showLegend": false,
+          "actions": {},
+          "decimals": 2,
+          "widgetCss": "tb-switch > div {\n    align-items: stretch !important;\n    place-content: start !important;\n    padding-top: 8px;\n    padding-right: 12px;\n}\n\ntb-switch > div .mat-slide-toggle {\n    width: 100%;\n}\n\ntb-switch > div .mat-slide-toggle-label {\n    color: #757575;\n    font-weight: 400;\n    font-size: 12px;\n}\n\ntb-switch > div .mat-slide-toggle-content {\n    flex: 1;\n}\n\n",
+          "noDataDisplayMessage": "",
+          "datasources": [],
+          "targetDeviceAliasIds": [
+            "4bb50567-53dc-78d3-c026-4a0f38556dd4"
+          ]
+        },
+        "row": 0,
+        "col": 0,
+        "id": "74b3f714-985f-7e82-7678-08b5c9326db0",
+        "typeFullFqn": "system.control_widgets.slide_toggle_control"
+      },
+      "13d71563-012a-869c-c84b-bbc51a927ebd": {
+        "type": "timeseries",
+        "sizeX": 8,
+        "sizeY": 5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "91dc9422-ec87-4a99-be03-1eee92b1d4f0",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "cropLevel",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": true,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": false,
+                    "axisPosition": "left",
+                    "thresholds": [],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    },
+                    "axisTitle": "Crop level, %",
+                    "axisMin": 0,
+                    "axisMax": 100
+                  },
+                  "_hash": 0.6486245689727674,
+                  "units": "%",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "hideInterval": false,
+            "hideAggregation": false,
+            "hideAggInterval": false,
+            "hideTimezone": false,
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 300000,
+              "quickInterval": "CURRENT_DAY",
+              "interval": 5000
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 5000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "shadowSize": 0,
+            "fontColor": "#545454",
+            "fontSize": 10,
+            "xaxis": {
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "showLabels": true,
+              "color": "#545454",
+              "tickDecimals": 0
+            },
+            "grid": {
+              "color": "rgba(117, 117, 117, 0.4)",
+              "tickColor": "rgba(117, 117, 117, 0.4)",
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1
+            },
+            "stack": false,
+            "tooltipIndividual": false,
+            "smoothLines": true,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "showTooltip": true,
+            "comparisonEnabled": false,
+            "timeForComparison": "previousInterval",
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "showLabels": true
+            },
+            "customLegendEnabled": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": true,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            }
+          },
+          "title": "Crop level",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "displayTimewindow": true,
+          "pageSize": 1024,
+          "configMode": "basic",
+          "actions": {},
+          "titleFont": null,
+          "titleColor": null,
+          "titleIcon": null,
+          "iconColor": null
+        },
+        "row": 0,
+        "col": 0,
+        "id": "13d71563-012a-869c-c84b-bbc51a927ebd",
+        "typeFullFqn": "system.charts.basic_timeseries"
+      },
+      "40ee1efb-2e30-3268-922c-d0267acffd99": {
+        "type": "timeseries",
+        "sizeX": 8,
+        "sizeY": 5,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "cropLevel",
+                  "type": "timeseries",
+                  "label": "${entityName}",
+                  "color": "#2196f3",
+                  "settings": {
+                    "excludeFromStacking": false,
+                    "hideDataByDefault": false,
+                    "disableDataHiding": false,
+                    "removeFromLegend": false,
+                    "showLines": true,
+                    "fillLines": true,
+                    "showPoints": false,
+                    "showPointShape": "circle",
+                    "pointShapeFormatter": "var size = radius * Math.sqrt(Math.PI) / 2;\nctx.moveTo(x - size, y - size);\nctx.lineTo(x + size, y + size);\nctx.moveTo(x - size, y + size);\nctx.lineTo(x + size, y - size);",
+                    "showPointsLineWidth": 5,
+                    "showPointsRadius": 3,
+                    "showSeparateAxis": false,
+                    "axisPosition": "left",
+                    "thresholds": [],
+                    "comparisonSettings": {
+                      "showValuesForComparison": true
+                    },
+                    "axisTitle": "Crop level, %",
+                    "axisMin": 0,
+                    "axisMax": 100
+                  },
+                  "_hash": 0.6486245689727674,
+                  "units": "%",
+                  "decimals": 1,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                }
+              ]
+            }
+          ],
+          "timewindow": {
+            "hideInterval": false,
+            "hideAggregation": false,
+            "hideAggInterval": false,
+            "hideTimezone": false,
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 300000,
+              "quickInterval": "CURRENT_DAY",
+              "interval": 5000
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 5000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "shadowSize": 0,
+            "fontColor": "#545454",
+            "fontSize": 10,
+            "xaxis": {
+              "showLabels": true,
+              "color": "#545454"
+            },
+            "yaxis": {
+              "showLabels": true,
+              "color": "#545454",
+              "tickDecimals": 0
+            },
+            "grid": {
+              "color": "rgba(117, 117, 117, 0.4)",
+              "tickColor": "rgba(117, 117, 117, 0.4)",
+              "verticalLines": true,
+              "horizontalLines": true,
+              "outlineWidth": 1
+            },
+            "stack": false,
+            "tooltipIndividual": false,
+            "smoothLines": true,
+            "tooltipCumulative": false,
+            "hideZeros": false,
+            "showTooltip": true,
+            "comparisonEnabled": false,
+            "timeForComparison": "previousInterval",
+            "xaxisSecond": {
+              "axisPosition": "top",
+              "showLabels": true
+            },
+            "customLegendEnabled": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "bottom",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false
+            }
+          },
+          "title": "Crop level",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "24px",
+            "fontWeight": 700,
+            "padding": "5px 10px 5px 0px",
+            "height": "40px"
+          },
+          "useDashboardTimewindow": false,
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "noDataDisplayMessage": "",
+          "displayTimewindow": true,
+          "pageSize": 1024
+        },
+        "row": 0,
+        "col": 0,
+        "id": "40ee1efb-2e30-3268-922c-d0267acffd99",
+        "typeFullFqn": "system.charts.basic_timeseries"
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Silos monitoring",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "f931ab44-35dc-df6d-c4e5-5daf7b78c646": {
+                "sizeX": 8,
+                "sizeY": 5,
+                "row": 1,
+                "col": 16,
+                "mobileOrder": 0
+              },
+              "cab57d81-8170-87b5-d16f-08da296c43e8": {
+                "sizeX": 8,
+                "sizeY": 6,
+                "row": 6,
+                "col": 16,
+                "mobileOrder": 1
+              },
+              "79dd0661-c0b5-35aa-f185-f82b336c0c5d": {
+                "sizeX": 24,
+                "sizeY": 1,
+                "row": 0,
+                "col": 0,
+                "mobileOrder": -1,
+                "mobileHeight": 3
+              },
+              "90b94da0-78ab-9c55-a39c-ee8cfe59cacc": {
+                "sizeX": 16,
+                "sizeY": 5,
+                "row": 1,
+                "col": 0,
+                "mobileOrder": 2,
+                "mobileHeight": 8
+              },
+              "e6ffcf52-913e-c12f-5ad2-ce154646a00d": {
+                "sizeX": 8,
+                "sizeY": 6,
+                "row": 6,
+                "col": 0
+              },
+              "13d71563-012a-869c-c84b-bbc51a927ebd": {
+                "sizeX": 8,
+                "sizeY": 6,
+                "row": 6,
+                "col": 8
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#eeeeee",
+              "columns": 24,
+              "margin": 10,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "backgroundImageUrl": null,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70,
+              "outerMargin": true
+            }
+          }
+        }
+      },
+      "silo": {
+        "name": "${entityName}",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "b25897b5-505f-1ff2-ffad-4950c2cdf052": {
+                "sizeX": 48,
+                "sizeY": 2,
+                "row": 0,
+                "col": 0,
+                "mobileOrder": 0
+              },
+              "9a3908ff-b60f-6e91-219f-df8a85cdcf89": {
+                "sizeX": 15,
+                "sizeY": 22,
+                "row": 2,
+                "col": 33,
+                "mobileOrder": 1
+              },
+              "c41f1f00-4ad9-7106-1417-07a4e08f772b": {
+                "sizeX": 11,
+                "sizeY": 11,
+                "row": 2,
+                "col": 0
+              },
+              "22b0653e-aaad-88da-5172-70061890a64e": {
+                "sizeX": 33,
+                "sizeY": 11,
+                "row": 13,
+                "col": 0
+              },
+              "40738567-a11c-15de-ef80-64c6d88b4aa6": {
+                "sizeX": 11,
+                "sizeY": 11,
+                "row": 2,
+                "col": 11
+              },
+              "40ee1efb-2e30-3268-922c-d0267acffd99": {
+                "sizeX": 11,
+                "sizeY": 11,
+                "row": 2,
+                "col": 22
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#eeeeee",
+              "columns": 48,
+              "margin": 10,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "backgroundImageUrl": null,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70,
+              "outerMargin": true
+            }
+          }
+        }
+      },
+      "aeration_control": {
+        "name": "Aeration control",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "74b3f714-985f-7e82-7678-08b5c9326db0": {
+                "sizeX": 24,
+                "sizeY": 1,
+                "row": 0,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#ffffff",
+              "columns": 24,
+              "margin": 0,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "backgroundImageUrl": null,
+              "mobileAutoFillHeight": true,
+              "mobileRowHeight": 70,
+              "outerMargin": true
+            }
+          }
+        }
+      },
+      "silo_card_header": {
+        "name": "Silo card header",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "6657fa98-b8f5-4ab4-ea6b-ccc5d19cce0e": {
+                "sizeX": 24,
+                "sizeY": 2,
+                "row": 0,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#ffffff",
+              "columns": 24,
+              "margin": 0,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "backgroundImageUrl": null,
+              "mobileAutoFillHeight": true,
+              "mobileRowHeight": 70,
+              "outerMargin": true
+            }
+          }
+        }
+      },
+      "silo_alarms": {
+        "name": "Silo alarms",
+        "root": false,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "ee11025a-a21c-d9e8-485d-6c3fb87f140e": {
+                "sizeX": 24,
+                "sizeY": 11,
+                "row": 0,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#ffffff",
+              "columns": 24,
+              "margin": 0,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true,
+              "backgroundImageUrl": null,
+              "mobileAutoFillHeight": true,
+              "mobileRowHeight": 70,
+              "outerMargin": true
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "4bb50567-53dc-78d3-c026-4a0f38556dd4": {
+        "id": "4bb50567-53dc-78d3-c026-4a0f38556dd4",
+        "alias": "Selected silo",
+        "filter": {
+          "type": "stateEntity",
+          "resolveMultiple": false,
+          "stateEntityParamName": null,
+          "defaultStateEntity": null
+        }
+      },
+      "91dc9422-ec87-4a99-be03-1eee92b1d4f0": {
+        "id": "91dc9422-ec87-4a99-be03-1eee92b1d4f0",
+        "alias": "Silos",
+        "filter": {
+          "type": "deviceType",
+          "resolveMultiple": true,
+          "deviceNameFilter": "",
+          "deviceTypes": [
+            "silo"
+          ]
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "hideInterval": false,
+      "hideAggregation": false,
+      "hideAggInterval": false,
+      "hideTimezone": false,
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "timewindowMs": 300000,
+        "quickInterval": "CURRENT_DAY",
+        "interval": 1000
+      },
+      "aggregation": {
+        "type": "AVG",
+        "limit": 25000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": false,
+      "showEntitiesSelect": false,
+      "showDashboardTimewindow": false,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true,
+      "titleColor": "rgba(0,0,0,0.870588)",
+      "showDashboardLogo": true,
+      "dashboardLogoUrl": null,
+      "hideToolbar": false,
+      "showFilters": false,
+      "showUpdateDashboardImage": false,
+      "dashboardCss": "\n.tb-widget-container > .tb-widget .tb-markdown-view .tb-progress-cover, .tb-widget-container > .tb-widget .tb-markdown-view .mat-drawer-container {\n    background-color: #fff;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-markdown-view .tb-progress-cover, .tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-markdown-view .mat-drawer-container {\n    background: #0D2743;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-widget-loading {\n    background: rgba(13, 39, 67, 0.15);\n}\n\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget img.leaflet-tile {\n    filter: invert(1) saturate(0) brightness(2);\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .leaflet-tile-pane {\n    opacity: 0.4;\n}\n\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .leaflet-container {\n    background-color: #0D2743;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .leaflet-control-container + div {\n    background-color: rgba(13, 39, 67, 0.7) !important;\n}\n\n\n.tb-widget-container > .tb-widget {\n    border-radius: 8px !important;\n}\n\ngridster-item:not(.tb-noselect) > .tb-widget-container > .tb-widget {\n    cursor: default !important;\n}\n\n.tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-row {\n    cursor: pointer;\n}\n\n.tb-widget-container > .tb-widget .tb-legend-keys {\n    cursor: pointer;\n}\n\n.tb-dashboard-page.dark tb-dashboard > div {\n    background-color: #0A1F36 !important; /* rgb(238, 238, 238)*/\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget {\n    background: #0D2743 !important;\n    color: rgba(255, 255, 255, 0.87) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .flot-text {\n    color: rgba(255, 255, 255, 0.87) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .flot-text > div > div {\n    color: rgba(255, 255, 255, 0.87) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-header-row {\n    background-color: #0D2743 !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-header-cell.mat-mdc-table-sticky {\n    background-color: #0D2743 !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-row .mat-mdc-cell.mat-mdc-table-sticky {\n    background-color: #0D2743 !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-header-cell {\n    color: rgba(255, 255, 255, 0.87) !important;\n    border-bottom-color: rgba(255, 255, 255, 0.2) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-cell {\n    color: rgba(255, 255, 255, 0.87) !important;\n    border-bottom-color: rgba(255, 255, 255, 0.2) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-header-cell .mat-sort-header-arrow {\n    color: rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-divider {\n    border-top-color: rgba(255, 255, 255, 0.2) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-input-element::placeholder {\n    color: rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-input-element::-moz-placeholder {\n    color: rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-input-element::-webkit-input-placeholder {\n    color: rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-input-element:-ms-input-placeholder {\n    color: rgba(255, 255, 255, 0.57) !important;\n}\n\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-cell .mdc-checkbox__background,.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-header-cell .mdc-checkbox__background {\n    border-color : rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-cell button.mat-mdc-icon-button mat-icon {\n    color : rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget mat-toolbar.mat-mdc-table-toolbar:not([color=\"primary\"]) button.mat-mdc-icon-button mat-icon {\n    color : rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-table .mat-mdc-cell button.mat-mdc-icon-button[disabled][disabled] mat-icon {\n    color : rgba(255, 255, 255, 0.2) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-paginator {\n    color: rgba(255, 255, 255, 0.57) !important;\n}\n\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-paginator button.mat-mdc-icon-button {\n    color : rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-paginator button.mat-mdc-icon-button[disabled][disabled] {\n    color : rgba(255, 255, 255, 0.2) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .tb-table-widget .mat-mdc-paginator .mat-mdc-select-value {\n    color : rgba(255, 255, 255, 0.57) !important;\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .mat-mdc-select-arrow {\n    color : rgba(255, 255, 255, 0.57);\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple:before {\n    border-bottom-color: rgba(255, 255, 255, 0.4);\n}\n\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading, \n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,\n.tb-dashboard-page.dark .tb-widget-container > .tb-widget .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {\n    border-color: rgba(255, 255, 255, 0.4);\n}\n\n.tb-dashboard-page.dark .tb-markdown-view div,\n.tb-dashboard-page.dark .tb-markdown-view div.param,\n.tb-dashboard-page.dark .tb-markdown-view .header .title,\n.tb-dashboard-page.dark .tb-markdown-view p {\n    color : rgba(255, 255, 255, 0.87);\n}\n\n.tb-dashboard-page.dark .tb-markdown-view div.param-title,\n.tb-dashboard-page.dark .tb-markdown-view .header .subtitle {\n    color : rgba(255, 255, 255, 0.6);\n}\n\n.tb-dashboard-page.dark .tb-powered-by-footer {\n    color : rgba(255, 255, 255, 0.87) !important;\n}\n"
+    }
+  },
+  "name": "Silos monitoring"
+}

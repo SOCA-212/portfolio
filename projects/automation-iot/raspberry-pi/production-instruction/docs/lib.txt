@@ -1,0 +1,8 @@
+----------------PyInstruct----------------
+1. upgrade pip
+2. PyMuPDF==1.20.0
+3. pyserial
+4. pymodbus
+5. pillow
+6. sudo apt-get install python3-pil.imagetk
+-------------------------------------------
