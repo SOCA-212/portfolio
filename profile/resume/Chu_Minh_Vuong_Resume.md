@@ -1,169 +1,68 @@
-# Vuong Chu
+# CHU MINH VUONG
+Hanoi, Vietnam · [fw.vuong.cm@gmail.com](mailto:fw.vuong.cm@gmail.com) · [LinkedIn](https://linkedin.com/in/vuong-cm) · [Portfolio](https://github.com/SOCA-212/portfolio)
 
-Hanoi, Vietnam
-Email: [fw.vuong.cm@gmail.com](mailto:fw.vuong.cm@gmail.com)
-LinkedIn: https://linkedin.com/in/vuong-cm
-Portfolio: https://github.com/SOCA-212/portfolio
+**Industrial IoT | Data & AI | Manufacturing**
 
-# Industrial Digital Transformation Engineer | System Integration | Industrial IoT | Data & Automation
+Industrial digital transformation engineer experienced in manufacturing systems, Industrial IoT, workflow automation, and enterprise integration. Combines manufacturing-domain knowledge with Python development, SQL, operational data analysis, and applied AI engineering. Builds practical RAG solutions for document-based knowledge retrieval and natural-language database querying.
 
-Industrial Digital Transformation engineer with experience delivering Industrial IoT, manufacturing workflow systems, workflow automation, paperless solutions, and enterprise system integration projects for Japanese manufacturing companies.
+## PROFESSIONAL EXPERIENCE
 
-Strong background in manufacturing operations, industrial systems, software development, business analysis, and project management. Experienced throughout the full solution lifecycle including consulting, requirement analysis, solution design, vendor coordination, implementation management, deployment, and customer support.
+### KDDI Vietnam — Business Development Engineer
+**Vietnam | 2022–Present**
 
-Currently expanding expertise in Data Science, Machine Learning, and applied AI for manufacturing and enterprise automation.
+- Deliver Industrial Digital Transformation and Industrial IoT solutions for manufacturing customers, including production monitoring, workflow systems, and operational dashboards.
+- Develop Python applications, data-processing utilities, workflow automation, and REST API integrations for manufacturing and business operations.
+- Collect, process, and analyze operational data to improve visibility and support data-informed decisions.
+- Contribute to business analysis, solution design, project coordination, vendor management, and customer consulting.
+- Coordinate with customer, vendor, and engineering teams to translate operational requirements into implementable solutions.
 
-# CORE COMPETENCIES
+### Bamboo Airways — Software Engineer
+**Vietnam | 2020–2021**
 
-* Industrial Digital Transformation
-* Industrial IoT
-* Manufacturing Systems
-* Workflow Automation
-* Python Application Development
-* System Integration
-* Enterprise System Integration
-* Production Monitoring Systems
-* Business Analysis
-* Project Management
-* Technical Consulting
-* Pre-sales & Solution Design
+- Developed a Windows application for maintenance training and certification management.
+- Developed a mobile application for aircraft fuel-consumption calculation on Android and iOS.
 
-# SELECTED TECHNOLOGIES
+## SELECTED ENGINEERING PROJECTS
 
-Python, C#, SQL, PostgreSQL, Azure SQL, REST API, MQTT, Node-RED, PLC, HMI, Raspberry Pi, LoRa, Power Automate, Power Apps, Dataverse, Linux, Windows Server, Git/GitHub
+### [DB-RAG — Schema-Grounded Natural Language to SQL](https://github.com/SOCA-212/multi-rag/blob/main/db_rag/README.md)
+**Python · LangGraph · SQLAlchemy · SQL Server · Qdrant · BM25 · Plotly**
 
-Infrastructure & Platforms:
+- Built a natural-language interface for relational databases, grounding SQL generation in discovered physical schema and separately maintained business semantics.
+- Developed schema knowledge preparation and hybrid retrieval for tables, columns, and relationships; normalized retrieved evidence into complete table and relationship context before SQL generation.
+- Implemented constrained SQL generation, validation, and database execution, with adaptive failure-aware retries that reuse cached retrieval candidates rather than repeating the full retrieval process.
+- Returned structured SQL and execution results with diagnostics and traceability; integrated with Streamlit, FastAPI, and Plotly for query-result presentation and visualization.
 
-* AWS (Lambda, EC2, S3, RDS)
-* Azure (Virtual Machines, Azure SQL Database, Blob Storage)
-* Microsoft 365
-* Private Cloud Platforms (FPT HiGio, Viettel IDC)
+### [DOC-RAG — Document Retrieval-Augmented Generation](https://github.com/SOCA-212/multi-rag/blob/main/doc_rag/README.md)
+**Python · LangGraph · OpenAI API · Qdrant · BM25 · Cross-Encoder**
 
-# PROFESSIONAL EXPERIENCE
+- Built a document question-answering pipeline for PDF, DOCX, PPTX, and XLSX, combining page rendering, Vision-led semantic analysis, and optional OCR support.
+- Designed context-aware semantic extraction that associates contextual regions with knowledge regions, then creates traceable semantic chunks while separating evidence content from search-oriented representations.
+- Implemented requirement-level hybrid retrieval using dense vectors and BM25, Reciprocal Rank Fusion (RRF), and a local Cross-Encoder reranker, with an LLM-based reranker available as an alternative.
+- Developed LangGraph workflows for query decomposition, retrieval, evidence deduplication, context-budget management, and grounded answer generation; integrated with Streamlit and FastAPI.
 
-## KDDI Vietnam — Business Development Engineer / DX Engineer
+### Data Science & Computer Vision
+**Python · Pandas · NumPy · Scikit-learn · OpenCV**
 
-Vietnam | 2022 – Present
+- Applied data wrangling, exploratory and statistical analysis, hypothesis testing, regression, classification, clustering, model evaluation, and visualization in learning and personal projects.
+- Explored Decision Trees, Random Forests, SVM, PCA, t-SNE, and UMAP; developed computer-vision applications involving robotic camera tracking, pedestrian detection, and license-plate recognition.
 
-### Responsibilities
+### Manufacturing Systems, Industrial IoT & Automation
+**Python · SQL · MQTT · Node-RED · Power Platform**
 
-* Delivered Industrial Digital Transformation, Industrial IoT, and enterprise automation solutions for FDI manufacturing customers.
-* Designed and implemented manufacturing workflow systems supporting material management, production workflows, and inventory control.
-* Developed production monitoring and Industrial IoT solutions using sensors, edge devices, MQTT communication, and centralized data platforms.
-* Performed business analysis, requirement gathering, solution design, and project coordination activities.
-* Evaluated vendor capabilities, coordinated implementation activities, and managed project risks.
-* Built Python-based applications, API integrations, automation tools, and enterprise solutions.
-* Supported digital transformation initiatives including workflow automation, paperless systems, RPA solutions, and document processing workflows.
+- Designed and delivered manufacturing workflow, production-monitoring, inventory-tracking, and operational-dashboard solutions.
+- Built workflow automation using Power Automate, Power Apps, Dataverse, SharePoint, and Microsoft 365, including approvals, electronic forms, notifications, and OCR-enabled document processing.
 
-### Key Achievements
+## TECHNICAL SKILLS
 
-* Successfully contributed to factory digitalization initiatives improving operational visibility and process efficiency.
-* Delivered production monitoring and Industrial IoT solutions for manufacturing environments.
-* Supported workflow automation initiatives reducing manual operational activities.
-* Participated in multiple cross-functional projects involving customers, vendors, and engineering teams.
+- **Programming & data:** Python, SQL, C#, Pandas, NumPy, Scikit-learn
+- **Databases & retrieval:** Microsoft SQL Server, PostgreSQL, Azure SQL, SQLAlchemy, Qdrant, BM25
+- **AI & machine learning:** LLMs, RAG, LangGraph, embeddings, hybrid retrieval, reranking, regression, classification, clustering
+- **Industrial & integration:** Industrial IoT, MQTT, Node-RED, REST APIs, system integration, workflow automation
+- **Cloud & platforms:** AWS (EC2, Lambda, S3, RDS), Azure, Power BI, Power Platform, Git/GitHub
 
-## Bamboo Airways — QA/QC Engineer, Aircraft Maintenance Center
+## EDUCATION & CERTIFICATIONS
 
-Vietnam | 2020 – 2021
+**Hanoi University of Science and Technology** — B.Eng. in Control Engineering and Automation | 2014–2019  
+GPA: 3.27/4.0 · Scholarship Recipient
 
-### Responsibilities
-
-* Conducted QA/QC audits for aircraft maintenance operations and supporting departments.
-* Managed maintenance training certification and engineer qualification processes.
-* Supported aviation maintenance compliance and operational quality assurance activities.
-
-### Key Achievements
-
-* Developed a WinForms application for maintenance training, authorization, and certification management.
-* Developed a mobile application for aircraft fuel consumption calculation on Android and iOS platforms.
-* Improved internal management and tracking processes through software-based solutions.
-
-# EDUCATION
-
-## Hanoi University of Science and Technology
-
-Bachelor of Engineering in Control Engineering and Automation
-
-Specialization: Industrial Measurement and Informatics
-
-2014 – 2019
-
-* GPA: 3.27 / 4.0
-* Scholarship Recipient
-
-Focus Areas:
-
-* Control Engineering & Automation
-* Industrial Measurement Systems
-* Embedded Systems
-* Digital Image Processing
-
-# CERTIFICATIONS
-
-* AWS Certified Cloud Practitioner
-* PCAP – Certified Associate in Python Programming
-* IBM Data Science Professional Certificate
-
-# SELECTED PROJECTS
-
-## Manufacturing Workflow System & Industrial IoT Solutions
-
-Designed and deployed manufacturing workflow systems and Industrial IoT solutions supporting production workflows, inventory tracking, monitoring dashboards, and operational visibility.
-
-Tech Stack:
-Python, MQTT, Node-RED, PostgreSQL, Industrial IoT Devices, Private Cloud Platforms
-
-## Workflow Automation & Paperless Solutions
-
-Delivered workflow automation and paperless solutions to improve business process efficiency and reduce manual operations.
-
-Examples included:
-
-* Digital approval workflows
-* Electronic forms and document management
-* Automated notifications and task routing
-* Invoice processing workflows incorporating OCR capabilities when required
-
-Tech Stack:
-Power Automate, Power Apps, Dataverse, SharePoint, Microsoft 365, Copilot Studio
-
-## Aircraft Maintenance Management System
-
-Developed a WinForms application for maintenance training, scheduling, authorization, and engineer certification management.
-
-Tech Stack:
-C#, WinForms, Azure SQL Database, Azure Blob Storage
-
-## Robotic Camera Tracking System
-
-Developed a robotic camera system using Raspberry Pi, optical flow tracking, Haar-based face detection, and PID motor control algorithms.
-
-Tech Stack:
-Python, Raspberry Pi, OpenCV, Servo Motors
-
-## Pedestrian Detection System
-
-Implemented pedestrian detection using Histogram of Oriented Gradients (HOG) techniques.
-
-Tech Stack:
-Python, OpenCV, HOG Feature Extraction
-
-## License Plate Recognition System
-
-Built a digital image processing-based license plate recognition system without deep learning frameworks.
-
-Tech Stack:
-Python, OpenCV, Image Processing
-
-# CURRENTLY EXPANDING EXPERTISE IN
-
-* Data Science
-* Machine Learning
-* AI Agents
-* Applied AI for Manufacturing
-
-# ADDITIONAL INFORMATION
-
-* Experienced working with Japanese manufacturing companies and business environments.
-* Strong combination of manufacturing knowledge, software development, business analysis, and project management capabilities.
-* Passionate about industrial digital transformation, automation, and data-driven operational improvement.
+**Certifications:** IBM Data Science Professional Certificate · AWS Certified Cloud Practitioner · PCAP – Certified Associate in Python Programming

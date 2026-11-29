@@ -1,6 +1,10 @@
 # Chu Minh Vuong
 
-**Industrial Digital Transformation Engineer | Data Science Practitioner | Cloud & Automation Enthusiast**
+**Industrial IoT | Data & AI | Manufacturing**
+
+**Check out my latest RAG projects:**
+- [DB-RAG — Natural Language to SQL](https://github.com/SOCA-212/multi-rag/blob/main/db_rag/README.md)
+- [DOC-RAG — Document Retrieval-Augmented Generation](https://github.com/SOCA-212/multi-rag/blob/main/doc_rag/README.md)
 
 📄 [Resume](profile/resume/Chu_Minh_Vuong_Resume.pdf) •
 🎓 [Education](profile/education/) •
