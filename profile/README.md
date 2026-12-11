@@ -24,24 +24,26 @@ This section contains my professional credentials, academic background, certific
 
 ## Professional Summary
 
-Industrial Digital Transformation Engineer with experience developing solutions across manufacturing systems, software integration, automation, cloud services, computer vision, and data analytics.
+System Integration Engineer working across Industrial IoT, manufacturing systems, enterprise technology solutions, and Data & AI. Experienced in delivering digital transformation solutions for manufacturing environments, combining solution consulting, business analysis, system design, implementation, Python development, database technologies, API integration, and workflow automation.
 
-My work focuses on applying technology to improve operational efficiency, process visibility, data accessibility, and business decision-making.
+Building on this engineering foundation, I have extended my technical expertise into Data Science and AI through hands-on development of end-to-end RAG systems using Python, LangGraph, hybrid retrieval, and LLM technologies. At KDDI Vietnam, I develop and productize AI-powered solutions for enterprise knowledge retrieval and natural-language database querying.
+
+My focus is on building practical, integrated technology solutions that connect enterprise systems, data, and AI to address real-world business needs.
 
 ---
 
 ## Areas of Expertise
 
-* Manufacturing Systems
+* System Integration & Enterprise Technology Solutions
+* Industrial IoT & Manufacturing Systems
 * Industrial Digital Transformation
-* System Integration
-* Database Engineering
-* Cloud Computing
 * Data Science & Analytics
-* Machine Learning
-* Computer Vision
+* AI Applications, Agentic Systems & RAG
+* Python Development & Database Engineering
+* API Integration
+* Machine Learning & Computer Vision
 * Workflow Automation
-* Industrial IoT
+* Cloud Computing
 
 ---
 
@@ -73,7 +75,7 @@ The program provided a strong foundation in:
 
 Technology evolves rapidly, and continuous learning remains an important part of my professional development.
 
-This portfolio reflects both practical industry experience and ongoing exploration of software engineering, industrial systems, cloud computing, automation, data science, and artificial intelligence.
+This portfolio reflects practical engineering experience and continued development across system integration, industrial systems, automation, data science, and AI. It includes enterprise-oriented RAG solutions alongside projects in manufacturing technology, computer vision, and data analytics.
 
 ---
 

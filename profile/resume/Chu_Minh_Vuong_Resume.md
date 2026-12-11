@@ -1,20 +1,26 @@
 # CHU MINH VUONG
-Hanoi, Vietnam · [fw.vuong.cm@gmail.com](mailto:fw.vuong.cm@gmail.com) · [LinkedIn](https://linkedin.com/in/vuong-cm) · [Portfolio](https://github.com/SOCA-212/portfolio)
 
-**Industrial IoT | Data & AI | Manufacturing**
+Hanoi, Vietnam · +84 975 975 939 · fw.vuong.cm@gmail.com
 
-Industrial digital transformation engineer experienced in manufacturing systems, Industrial IoT, workflow automation, and enterprise integration. Combines manufacturing-domain knowledge with Python development, SQL, operational data analysis, and applied AI engineering. Builds practical RAG solutions for document-based knowledge retrieval and natural-language database querying.
+[LinkedIn](https://linkedin.com/in/vuong-cm) · [GitHub Portfolio](https://github.com/SOCA-212/portfolio)
+
+**System Integration Engineer | Industrial IoT | Data & AI**
+
+System Integration Engineer with experience delivering enterprise technology solutions across manufacturing systems, Industrial IoT, workflow automation, and data integration. Combines engineering and manufacturing-domain knowledge with Python development, database technologies, API integration, and operational data analysis.
+
+Building on this engineering foundation, has extended technical expertise into Data Science and AI through hands-on experience designing and developing end-to-end RAG systems using Python, LangGraph, hybrid retrieval, and LLM technologies. Focused on developing practical AI applications that integrate enterprise knowledge, data, and intelligent workflows to address real-world business needs.
 
 ## PROFESSIONAL EXPERIENCE
 
-### KDDI Vietnam — Business Development Engineer
+### KDDI Vietnam — System Integration Engineer
 **Vietnam | 2022–Present**
 
 - Deliver Industrial Digital Transformation and Industrial IoT solutions for manufacturing customers, including production monitoring, workflow systems, and operational dashboards.
+- Develop and productize AI-powered RAG solutions for enterprise knowledge retrieval and natural-language database querying, applying Python, LangGraph, hybrid retrieval, and LLM technologies.
 - Develop Python applications, data-processing utilities, workflow automation, and REST API integrations for manufacturing and business operations.
 - Collect, process, and analyze operational data to improve visibility and support data-informed decisions.
-- Contribute to business analysis, solution design, project coordination, vendor management, and customer consulting.
-- Coordinate with customer, vendor, and engineering teams to translate operational requirements into implementable solutions.
+- Contribute to business analysis, solution architecture, technical design, project coordination, vendor management, and customer consulting.
+- Coordinate with customers, vendors, and engineering teams to translate business requirements into implementable technical solutions.
 
 ### Bamboo Airways — Software Engineer
 **Vietnam | 2020–2021**
@@ -54,15 +60,19 @@ Industrial digital transformation engineer experienced in manufacturing systems,
 
 ## TECHNICAL SKILLS
 
-- **Programming & data:** Python, SQL, C#, Pandas, NumPy, Scikit-learn
-- **Databases & retrieval:** Microsoft SQL Server, PostgreSQL, Azure SQL, SQLAlchemy, Qdrant, BM25
-- **AI & machine learning:** LLMs, RAG, LangGraph, embeddings, hybrid retrieval, reranking, regression, classification, clustering
-- **Industrial & integration:** Industrial IoT, MQTT, Node-RED, REST APIs, system integration, workflow automation
-- **Cloud & platforms:** AWS (EC2, Lambda, S3, RDS), Azure, Power BI, Power Platform, Git/GitHub
+- **Programming & Data:** Python, SQL, C#, Pandas, NumPy, Scikit-learn
+- **Databases & Retrieval:** Microsoft SQL Server, PostgreSQL, Azure SQL, SQLAlchemy, Qdrant, BM25
+- **AI & Machine Learning:** LLMs, RAG, LangGraph, embeddings, hybrid retrieval, reranking, regression, classification, clustering
+- **Industrial & Integration:** Industrial IoT, MQTT, Node-RED, REST APIs, system integration, workflow automation
+- **Cloud & Platforms:** AWS (EC2, Lambda, S3, RDS), Azure, Power BI, Power Platform, Git/GitHub
 
 ## EDUCATION & CERTIFICATIONS
 
-**Hanoi University of Science and Technology** — B.Eng. in Control Engineering and Automation | 2014–2019  
+**Hanoi University of Science and Technology**  
+B.Eng. in Control Engineering and Automation | 2014–2019  
 GPA: 3.27/4.0 · Scholarship Recipient
 
-**Certifications:** IBM Data Science Professional Certificate · AWS Certified Cloud Practitioner · PCAP – Certified Associate in Python Programming
+**Certifications:**
+- IBM Data Science Professional Certificate
+- AWS Certified Cloud Practitioner
+- PCAP – Certified Associate in Python Programming
